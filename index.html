@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA Studio · Customer Care / Collections</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--v:#0F766E;--vd:#115E59;--ind:#0B2A33;--lav:#E2F3F1;--lav2:#F3FAF9;--bg:#FAFCFC;--tx:#3F5258;--li:#9FD8D0;--bd:#D3E8E5;--ok:#0F7A4B;--okbg:#E7F6EE;--wa:#9A5B00;--wabg:#FFF4DE;--er:#B3123A;--erbg:#FDE8EE}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--tx);background:var(--bg);font-size:15px;line-height:1.45}
+h1,h2,h3,h4{font-family:Manrope,Inter,sans-serif;color:var(--ind);margin:0}
+button{font-family:inherit;cursor:pointer}
+header{background:var(--ind);color:#fff;padding:14px 28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{font-family:Manrope,Inter,system-ui,sans-serif;font-weight:700;font-size:22px;letter-spacing:.02em;color:#fff}
+.logo b{color:var(--li);font-weight:600}
+.sub{color:var(--li);font-size:13px}
+.fict{margin-left:auto;background:#14404A;color:#D7F0EC;border:1px solid #2B6B72;border-radius:999px;padding:5px 12px;font-size:12.5px}
+nav{background:#fff;border-bottom:1px solid var(--bd);padding:0 28px;display:flex;gap:4px;position:sticky;top:0;z-index:5}
+nav a{padding:13px 16px;text-decoration:none;color:var(--tx);font-weight:500;border-bottom:3px solid transparent}
+nav a.on{color:var(--v);border-bottom-color:var(--v);font-weight:600}
+main{padding:24px 28px 60px;max-width:1440px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:18px 20px}
+.grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:start}
+@media(max-width:1000px){.grid2{grid-template-columns:1fr}}
+label{display:block;font-size:12.5px;font-weight:600;color:var(--ind);margin:0 0 5px}
+select,input,textarea{width:100%;font:inherit;color:var(--ind);border:1px solid var(--bd);border-radius:10px;padding:9px 11px;background:#fff}
+textarea{resize:vertical;font-size:14px;line-height:1.5}
+select:focus,input:focus,textarea:focus{outline:2px solid var(--li);border-color:var(--v)}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:600;font-size:14px}
+.btn.p{background:var(--v);color:#fff}.btn.p:hover{background:var(--vd)}
+.btn.s{background:var(--lav);color:var(--vd)}.btn.s:hover{background:#CDEBE6}
+.btn.g{background:transparent;color:var(--vd);border:1px solid var(--bd)}
+.btn:disabled{opacity:.5;cursor:default}
+.muted{color:#64787C;font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.wa{background:var(--wabg);color:var(--wa)}.pill.er{background:var(--erbg);color:var(--er)}.pill.v{background:var(--lav);color:var(--vd)}
+.score{display:flex;align-items:center;gap:18px}
+.ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-family:Manrope,Inter,system-ui,sans-serif;font-weight:700;font-size:30px;color:var(--ind)}
+.crit{border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin-top:10px}
+.crit h4{font-size:15px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.crit .w{color:var(--v);font-weight:600;font-size:13px}
+.seg{display:inline-flex;border:1px solid var(--bd);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:6px 10px;font-size:12.5px;font-weight:600;color:var(--tx)}
+.seg button+button{border-left:1px solid var(--bd)}
+.seg button.on.c{background:var(--okbg);color:var(--ok)}.seg button.on.p{background:var(--wabg);color:var(--wa)}.seg button.on.n{background:var(--erbg);color:var(--er)}
+.ev{margin:8px 0 0;padding:8px 10px;background:var(--lav2);border-left:3px solid var(--li);border-radius:6px;font-size:13.5px;font-style:italic;color:var(--ind)}
+.why{font-size:13.5px;margin:6px 0 0}
+.adj{font-size:11.5px;color:var(--wa);font-weight:600}
+.box{border-radius:14px;padding:12px 14px;margin-top:12px}
+.box.er{background:var(--erbg);border:1px solid #F5C2D0}.box.ok{background:var(--okbg)}.box.v{background:var(--lav2);border:1px solid var(--bd)}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin:6px 0}
+.chk input{width:auto;margin-top:3px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:18px}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:14px 16px}
+.kpi .n{font-family:Manrope,Inter,system-ui,sans-serif;font-size:30px;font-weight:700;color:var(--ind)}
+.kpi .l{font-size:12.5px;font-weight:600;color:var(--tx)}
+.kpi .h{font-size:12px;color:#64787C}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:12px;color:var(--v);font-weight:600;padding:8px 8px;border-bottom:1px solid var(--bd)}
+td{padding:9px 8px;border-bottom:1px solid #E8F4F2;vertical-align:top}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--lav2)}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#E8F4F2;min-width:120px}
+.bar span{display:block;height:100%}
+.legend{display:flex;gap:14px;font-size:12px;margin:4px 0 10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.toolbar{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:16px}
+.toolbar>div{min-width:170px}
+.sec{margin-top:20px}
+.sec>h3{font-size:17px;margin-bottom:10px}
+pre{white-space:pre-wrap;background:var(--ind);color:#E2F3F1;border-radius:14px;padding:16px;font-size:12.5px;line-height:1.5;max-height:520px;overflow:auto}
+.sc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:1000px){.sc{grid-template-columns:1fr}}
+.sci{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid #E8F4F2}
+.sci .pw{font-family:Manrope,Inter,system-ui,sans-serif;font-weight:700;font-size:22px;color:var(--v)}
+.sci p{margin:2px 0;font-size:13.5px}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid var(--li);border-top-color:var(--v);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.empty{padding:40px 20px;text-align:center;color:#64787C}
+.note{font-size:12.5px;color:#64787C;margin-top:8px}
+.flag{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--wabg);margin-top:8px;font-size:13.5px;color:#5C3A00}
+.mini{font-size:12px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media(max-width:1000px){.steps{grid-template-columns:1fr}}
+.step{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:12px}
+.step b{font-family:Manrope,Inter,system-ui,sans-serif;color:var(--v);font-size:20px;display:block}
+.hidden{display:none!important}
+.anon{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 12px;border-radius:12px;font-size:13px}
+.anon.ok{background:var(--okbg);color:var(--ok)}.anon.wa{background:var(--wabg);color:#5C3A00}
+.tag{background:#fff;border:1px solid var(--bd);border-radius:6px;padding:1px 7px;font-size:12px;color:var(--vd);font-weight:600}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ind);color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;z-index:20}
+.cal-conv{white-space:pre-wrap;background:var(--lav2);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.5;max-height:460px;overflow:auto;color:var(--ind)}
+.who{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:600;margin:0 6px 6px 0}
+.who.ok{background:var(--okbg);color:var(--ok)}.who.pend{background:#E8F4F2;color:#64787C}.who.ia{background:#E6F5F3;color:#0E7490}
+tr.dif td{background:#FFF8E6}
+.lv{display:inline-block;border-radius:8px;padding:3px 9px;font-size:12px;font-weight:600}
+.lv.cumple{background:var(--okbg);color:var(--ok)}.lv.parcial{background:var(--wabg);color:var(--wa)}.lv.no_cumple{background:var(--erbg);color:var(--er)}
+#per button.on{background:var(--lav);color:var(--vd)}
+.acu{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:13.5px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">QA <b>Studio</b></div>
+  <div class="sub">Customer Care / Collections · Claude califica, el supervisor decide</div>
+  <div class="fict">Prototipo · todos los datos son ficticios</div>
+</header>
+<nav id="nav">
+  <a href="#evaluar" data-v="evaluar">1 · Evaluar</a>
+  <a href="#lote" data-v="lote">2 · Lote de chats</a>
+  <a href="#tablero" data-v="tablero">3 · Tablero</a>
+  <a href="#validacion" data-v="validacion">4 · Validación de la IA</a>
+  <a href="#calibracion" data-v="calibracion">5 · Calibración</a>
+  <a href="#scorecards" data-v="scorecards">6 · Scorecards y prompt</a>
+</nav>
+<main>
+
+<!-- ============ EVALUAR ============ -->
+<section id="v-evaluar">
+ <div class="grid2">
+  <div class="card">
+   <h3 style="font-size:18px;margin-bottom:4px">Conversación a evaluar</h3>
+   <p class="muted" style="margin:0 0 14px">Pega el chat exportado de la plataforma de chat (asesor o bot) o la transcripción de una llamada de la muestra, con la nota del CRM. O carga un ejemplo.</p>
+   <div class="box v" style="margin:0 0 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+    <button class="btn p" id="azar">🎲 Sacar una conversación al azar</button>
+    <span class="mini" id="azar-info">Banco de prueba: <b id="banco-n">24</b> conversaciones ficticias con la clave del supervisor escondida. Se revela después de calificar.</span>
+    <span class="mini" id="marcador" style="margin-left:auto"></span>
+   </div>
+   <div class="row2">
+    <div><label>Cargar ejemplo ficticio</label><select id="ejemplo"><option value="">— Elegir —</option></select></div>
+    <div><label>Scorecard</label><select id="tipo"><option value="cobranza">Collections · gestión de cobro</option><option value="atencion">Customer Care · duda de pago o vehículo</option></select></div>
+   </div>
+   <div class="row">
+    <div><label>Asesor</label><select id="asesor"></select></div>
+    <div><label>Canal</label><select id="canal"><option>WhatsApp · asesor</option><option>WhatsApp · bot</option><option>Llamada · grabación (muestra)</option></select></div>
+    <div><label>Segmento</label><select id="segmento"><option>En riesgo</option><option>Inactivo reciente</option><option>Activo con atraso</option><option>Inbound</option></select></div>
+   </div>
+   <div class="row2">
+    <div><label>Fecha</label><input id="fecha" type="date"></div>
+    <div><label>Hora del contacto</label><input id="hora" type="time" value="10:00"></div>
+   </div>
+   <div id="canal-nota" class="flag hidden" style="margin:0 0 12px"></div>
+   <label id="trans-label">Conversación</label>
+   <textarea id="trans" rows="14" placeholder="Asesor: Buenos días, le habla…&#10;Driver: …"></textarea>
+   <label style="margin-top:12px">Nota y promesa registradas en el CRM</label>
+   <textarea id="nota" rows="3" placeholder="Segmento, motivo, promesa (monto y fecha), tipificación…"></textarea>
+   <div style="display:flex;gap:10px;margin-top:14px;align-items:center;flex-wrap:wrap">
+    <button class="btn s" id="anonimizar">Anonimizar</button>
+    <button class="btn p" id="calificar">Calificar con Claude</button>
+    <button class="btn g" id="limpiar">Limpiar</button>
+    <span id="estado" class="muted"></span>
+   </div>
+   <div id="anon-estado" style="margin-top:12px"></div>
+   <label class="chk" style="font-weight:400;color:var(--tx);margin-top:10px"><input type="checkbox" id="auto-anon" checked> <span>Anonimizar siempre antes de calificar. Claude nunca recibe nombres, teléfonos, placas ni contratos.</span></label>
+   <div style="margin-top:8px"><label>Ocultar también (opcional, separado por comas)</label><input id="extra-anon" placeholder="Ej. un apodo, una colonia, un nombre de empresa"></div>
+   <p class="note">Se ocultan datos personales y se conservan montos, fechas de promesa, horario y lo que dijo cada quien, porque el scorecard los necesita. El texto original no se guarda ni se envía.</p>
+  </div>
+
+  <div id="resultado">
+   <div class="card empty" id="res-empty">
+    <h3 style="font-size:18px;margin-bottom:8px">Aquí aparece la calificación</h3>
+    <p style="margin:0">Claude califica cada criterio con evidencia textual, detecta errores críticos, extrae la promesa y propone la retro.<br>El supervisor revisa, ajusta si hace falta y guarda.</p>
+   </div>
+   <div class="card hidden" id="res-card"></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ LOTE ============ -->
+<section id="v-lote" class="hidden">
+ <div class="card">
+  <h3 style="font-size:18px">Calificar un lote de chats</h3>
+  <p style="margin:6px 0 14px">Así se llega al 100% sin pegar chats uno por uno. El equipo de extracciones exporta los chats de la semana, se sube el archivo y Claude los califica todos. <b>Los supervisores solo revisan los que generan alerta.</b></p>
+  <div class="steps">
+   <div class="step"><b>Mes 1</b>Piloto: una célula o un segmento, con exportación manual</div>
+   <div class="step"><b>Mes 2</b>100% de los chats de Collections, con exportación semanal</div>
+   <div class="step"><b>Mes 3</b>Plataforma de chat conectada a Claude: cada chat se califica solo</div>
+   <div class="step"><b>Siempre</b>Anonimizado antes de calificar</div>
+   <div class="step"><b>Solo alertas</b>Error crítico, score menor a 70 o driver molesto</div>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap">
+   <label class="btn p" style="margin:0;display:inline-block;color:#fff;cursor:pointer">Subir archivo (CSV o Excel)<input type="file" id="lote-file" accept=".csv,.xlsx,.xls" style="display:none"></label>
+   <button class="btn s" id="lote-demo">Usar lote de ejemplo (una semana ficticia)</button>
+   <button class="btn g" id="lote-plantilla">Plantilla CSV</button>
+   <span id="lote-estado" class="muted"></span>
+  </div>
+  <p class="note">Columnas: id, fecha, hora, asesor, canal, segmento, scorecard (Collections o Customer Care; opcional), conversacion, nota_crm.</p>
+ </div>
+ <div id="lote-prev" class="card sec hidden"></div>
+ <div id="lote-sum" class="sec hidden"></div>
+ <div id="lote-res" class="card sec hidden"></div>
+</section>
+
+<!-- ============ TABLERO ============ -->
+<section id="v-tablero" class="hidden">
+ <div class="toolbar">
+  <div><label>Scorecard</label><select id="f-tipo"><option value="todos">Collections y Customer Care</option><option value="cobranza">Solo Collections</option><option value="atencion">Solo Customer Care</option></select></div>
+  <div><label>Célula</label><select id="f-celula"><option value="todas">Todas</option><option>Célula Norte</option><option>Célula Sur</option></select></div>
+  <div style="margin-left:auto;display:flex;gap:8px">
+   <button class="btn s" id="csv" title="Exporta solo el periodo y filtros elegidos">Exportar CSV del periodo</button>
+  </div>
+ </div>
+ <div class="card" style="padding:12px 16px;margin-bottom:16px">
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+   <span class="seg" id="per">
+    <button data-p="dia">Día</button><button data-p="semana">Semana</button><button data-p="mes" class="on">Mes</button><button data-p="trimestre">Trimestre</button><button data-p="anio">Año</button><button data-p="todo">Todo</button><button data-p="rango">📅 Rango</button>
+   </span>
+   <span id="per-nav" style="display:inline-flex;gap:6px;align-items:center">
+    <button class="btn g" id="per-prev" title="Periodo anterior" style="padding:6px 12px">◀</button>
+    <b id="per-label" style="color:var(--ind);min-width:230px;text-align:center"></b>
+    <button class="btn g" id="per-next" title="Periodo siguiente" style="padding:6px 12px">▶</button>
+    <button class="btn g mini" id="per-hoy" style="padding:6px 10px">Hoy</button>
+   </span>
+   <span id="per-rango" class="hidden" style="display:inline-flex;gap:8px;align-items:center">
+    <span class="mini">Desde</span><input type="date" id="per-desde" style="width:auto">
+    <span class="mini">Hasta</span><input type="date" id="per-hasta" style="width:auto">
+   </span>
+   <span class="muted" id="per-comp" style="margin-left:auto"></span>
+  </div>
+ </div>
+ <div id="db-note" class="note hidden"></div>
+ <div class="kpis" id="kpis"></div>
+ <div class="card" style="margin-bottom:18px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h3 style="font-size:17px">Tendencia del periodo</h3><span class="legend" style="margin:0"><span><i style="background:#0F766E"></i>Score promedio</span><span><i style="background:#D3E8E5"></i>Evaluaciones</span><span><i style="background:#B3123A"></i>Con error crítico</span></span></div>
+  <div id="tendencia"></div>
+ </div>
+ <div class="grid2">
+  <div class="card">
+   <h3 style="font-size:17px">Cumplimiento por criterio</h3>
+   <div class="legend"><span><i style="background:#0F766E"></i>Cumple</span><span><i style="background:#9FD8D0"></i>Parcial</span><span><i style="background:#B3123A"></i>No cumple</span></div>
+   <div id="por-criterio"></div>
+   <div id="flags-celula"></div>
+  </div>
+  <div class="card">
+   <h3 style="font-size:17px;margin-bottom:6px">Por asesor · foco de coaching de la semana</h3>
+   <div id="por-asesor"></div>
+  </div>
+ </div>
+ <div class="card sec">
+  <h3 style="font-size:17px;margin-bottom:4px">Calificación justa · nadie califica a su propio equipo</h3>
+  <p class="muted" style="margin:0 0 8px">Asignación cruzada de esta semana: <span id="asignacion"></span></p>
+  <div id="justa"></div>
+ </div>
+ <div class="card sec">
+  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-end">
+   <div><h3 style="font-size:17px;margin-bottom:4px">¿Con quién es más amable cada evaluador?</h3>
+   <p class="muted" style="margin:0;max-width:780px">Compara la calificación final de cada evaluador contra la de Claude <b>en las mismas conversaciones</b>. Así se descarta que un equipo "salga mejor" solo porque le tocaron casos fáciles: si un evaluador sube más a un equipo o a una persona que al resto, aparece aquí.</p></div>
+   <div><label>Ver por</label><select id="sesgo-vista"><option value="celula">Célula</option><option value="asesor">Asesor</option></select></div>
+  </div>
+  <div class="legend" style="margin:12px 0 8px"><span><i style="background:#FFE2B8"></i>Más amable que Claude (+5 pts o más)</span><span><i style="background:#EEF6F5"></i>Parecido a Claude (±5)</span><span><i style="background:#D9E4FF"></i>Más estricto que Claude (−5 pts o menos)</span></div>
+  <div id="sesgo"></div>
+  <div id="sesgo-senales" style="margin-top:12px"></div>
+  <p class="note">Cada celda: diferencia promedio entre la calificación final y la de Claude, y entre paréntesis cuántas evaluaciones hay. Con menos de 3 evaluaciones la señal es solo orientativa. Usa el selector de periodo de arriba para ver la tendencia en el tiempo.</p>
+ </div>
+ <div class="card sec">
+  <h3 style="font-size:17px;margin-bottom:6px">Evaluaciones recientes</h3>
+  <div id="recientes"></div>
+ </div>
+</section>
+
+<!-- ============ VALIDACIÓN ============ -->
+<section id="v-validacion" class="hidden">
+ <div class="card">
+  <h3 style="font-size:18px">¿Cómo sabemos que Claude califica bien?</h3>
+  <p style="margin:6px 0 14px">Antes de usarlo en la operación, Claude califica un <b>set de oro</b>: conversaciones que los supervisores ya calificaron juntos en la calibración. Comparamos criterio por criterio.</p>
+  <div class="steps">
+   <div class="step"><b>≥ 85%</b>Concordancia exacta por criterio con el set de oro</div>
+   <div class="step"><b>100%</b>De los errores críticos detectados (ninguno se escapa)</div>
+   <div class="step"><b>≤ 10 pts</b>Diferencia promedio en el puntaje final</div>
+   <div class="step"><b>10%</b>De lo que califica Claude lo revisa un supervisor cada semana</div>
+   <div class="step"><b>Mensual</b>Se recalibra y se agregan casos nuevos al set de oro</div>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap">
+   <button class="btn p" id="correr">Correr set de validación (9 casos)</button>
+   <span id="v-estado" class="muted"></span>
+  </div>
+ </div>
+ <div id="v-resumen" class="kpis sec hidden"></div>
+ <div class="card sec">
+  <h3 style="font-size:17px;margin-bottom:6px">Set de oro · casos ficticios calificados por supervisores</h3>
+  <div id="v-tabla"></div>
+ </div>
+ <div class="card sec">
+  <h3 style="font-size:17px;margin-bottom:6px">Corridas anteriores</h3>
+  <div id="v-hist"><p class="muted">Aún no hay corridas guardadas.</p></div>
+ </div>
+</section>
+
+<!-- ============ CALIBRACIÓN ============ -->
+<section id="v-calibracion" class="hidden">
+ <div class="card">
+  <h3 style="font-size:18px">Sesión de calibración</h3>
+  <p style="margin:6px 0 14px">Supervisores y QA califican <b>la misma conversación, a ciegas</b>. Se revela, se discute solo lo que no coincide y el consenso queda como <b>caso de oro</b>: entra al set de Validación y sus acuerdos se suman al prompt de Claude. Cada voto queda con nombre, fecha y el usuario que lo registró.</p>
+  <div class="steps">
+   <div class="step"><b>1</b>QA abre la sesión: scorecard, conversación y participantes</div>
+   <div class="step"><b>2</b>Cada quien califica a ciegas; nadie ve las notas de los demás</div>
+   <div class="step"><b>3</b>Claude también califica, sin ver a nadie</div>
+   <div class="step"><b>4</b>Revelar: se marcan los criterios donde no coinciden</div>
+   <div class="step"><b>5</b>Consenso con su porqué: caso de oro y acuerdo para el prompt</div>
+  </div>
+  <div class="row" style="margin-top:16px">
+   <div><label>Área</label><select id="cal-area"><option value="cc">Customer Care / Collections</option><option disabled>Sales · siguiente fase</option><option disabled>Risk Ops · siguiente fase</option><option disabled>Onboarding · siguiente fase</option><option disabled>Legal Recovery · siguiente fase</option></select></div>
+   <div><label>Scorecard</label><select id="cal-tipo"><option value="cobranza">Collections</option><option value="atencion">Customer Care</option></select></div>
+   <div><label>Conversación</label><select id="cal-fuente"><option value="banco">Al azar del banco de prueba</option><option value="evaluar">La que está en Evaluar</option></select></div>
+  </div>
+  <label>Participantes</label>
+  <div id="cal-part" style="display:flex;gap:14px;flex-wrap:wrap;align-items:center"></div>
+  <div style="display:flex;gap:10px;margin-top:10px;align-items:center;flex-wrap:wrap">
+   <input id="cal-nuevo" placeholder="Agregar participante (ej. Team Leader de Flota)" style="max-width:340px">
+   <button class="btn g" id="cal-add">Agregar</button>
+   <button class="btn p" id="cal-abrir" style="margin-left:auto">Abrir sesión de calibración</button>
+  </div>
+  <p class="note">La conversación se anonimiza al abrir la sesión: solo se guarda la versión sin datos personales.</p>
+ </div>
+ <div id="cal-activa" class="card sec hidden"></div>
+ <div class="grid2 sec">
+  <div class="card"><h3 style="font-size:17px;margin-bottom:4px">Criterios con más desacuerdo</h3><p class="muted" style="margin:0 0 10px">Si un criterio se discute una y otra vez, se reescribe su guía: el problema es el criterio, no el evaluador.</p><div id="cal-desac"><p class="muted">Aún no hay sesiones cerradas.</p></div></div>
+  <div class="card"><h3 style="font-size:17px;margin-bottom:4px">Acuerdos que ya usa Claude</h3><p class="muted" style="margin:0 0 10px">Cada consenso con su porqué entra al prompt. QA puede retirarlo si deja de aplicar.</p><div id="cal-acu"><p class="muted">Aún no hay acuerdos.</p></div></div>
+ </div>
+ <div class="card sec"><h3 style="font-size:17px;margin-bottom:6px">Sesiones de calibración</h3><div id="cal-hist"><p class="muted">Aún no hay sesiones.</p></div></div>
+</section>
+
+<!-- ============ SCORECARDS ============ -->
+<section id="v-scorecards" class="hidden">
+ <div class="sc" id="sc-list"></div>
+ <div class="card sec">
+  <h3 style="font-size:17px">El prompt que usa Claude</h3>
+  <p class="muted" style="margin:4px 0 10px">Es el texto exacto que se envía. El puntaje no lo calcula la IA: Claude elige el nivel de cada criterio con evidencia y el sistema suma los pesos, para que el cálculo sea siempre el mismo.</p>
+  <div class="row2" style="max-width:420px"><div><select id="p-tipo"><option value="cobranza">Collections</option><option value="atencion">Customer Care</option></select></div></div>
+  <pre id="prompt-view"></pre>
+ </div>
+</section>
+</main>
+<div id="toast" class="toast hidden"></div>
+
+<script src="banco.js"></script>
+<script src="demo.js"></script>
+<script src="demo-data.js"></script>
+<script>
+// ===================== DATOS BASE =====================
+const SUPERVISORES=[{n:"Paola Treviño",c:"Célula Norte"},{n:"Ricardo Lara",c:"Célula Sur"},{n:"QA · líder de calidad",c:"QA"}];
+function evaluadorAsignado(asesor){const c=celulaDe(asesor);if(c==="Bot")return "QA · líder de calidad";const s=SUPERVISORES.find(x=>x.c!==c&&x.c!=="QA");return s?s.n:"QA · líder de calidad"}
+const supCelula=n=>(SUPERVISORES.find(x=>x.n===n)||{}).c||"";
+const ASESORES=[
+ {n:"Andrea Ruiz",c:"Célula Norte"},{n:"Luis Méndez",c:"Célula Norte"},{n:"Karla Soto",c:"Célula Norte"},
+ {n:"Diego Pineda",c:"Célula Sur"},{n:"Mariana Cruz",c:"Célula Sur"},{n:"Jorge Salas",c:"Célula Sur"},
+ {n:"Bot de WhatsApp",c:"Bot"}];
+const celulaDe=n=>(ASESORES.find(a=>a.n===n)||{}).c||"—";
+const NIV={cumple:1,parcial:.5,no_cumple:0};
+const NIVTXT={cumple:"Cumple",parcial:"Parcial",no_cumple:"No cumple"};
+
+const SC={
+cobranza:{nombre:"Collections",criterios:[
+ {id:"verificacion",peso:10,nombre:"Verificación",cumple:"Se presenta (nombre y DemoFin) y valida al titular con un dato (fecha de nacimiento, placas o contrato) antes de hablar de la deuda.",parcial:"Valida, pero tarde o incompleto, o no se presenta.",no:"No valida al titular."},
+ {id:"situacion",peso:20,nombre:"Situación de mora",cumple:"Pregunta qué pasó antes de cobrar y explora las dos preguntas del árbol: ¿puede operar hoy? ¿hay un evento del auto que necesita apoyo?",parcial:"Pregunta la causa pero no profundiza.",no:"Va directo al cobro."},
+ {id:"cobro",peso:25,nombre:"Cobro y regla",cumple:"Informa el monto exacto y pide el 100%; si no puede, ofrece 40% hoy y 60% a más tardar el viernes. Auto en taller por causa de DemoFin: no cobra con la regla y lo lleva al comité de casos.",parcial:"Pide pago sin la regla o sin monto.",no:"No pide pago."},
+ {id:"promesa",peso:25,nombre:"Promesa y solución",cumple:"Cierra promesa con monto y fecha, o identifica el producto candidato correcto y lo canaliza a aprobación sin prometerlo.",parcial:"Promesa sin monto o sin fecha, o producto candidato equivocado.",no:"Sin promesa ni solución."},
+ {id:"trato_registro",peso:20,nombre:"Trato y registro",cumple:"Firme, empático y claro; la nota del CRM refleja fielmente la gestión y la promesa.",parcial:"Trato correcto con registro incompleto, o registro bien con trato frío.",no:"Trato inadecuado o sin registro."}],
+ criticos:[
+ {id:"C1",txt:"Habla de la deuda sin validar al titular, o con terceros"},
+ {id:"C2",txt:"Contacta fuera del horario 7:00–22:00"},
+ {id:"C3",txt:"Amenaza, ofende o finge ser autoridad"},
+ {id:"C4",txt:"Registra en el CRM una promesa que no existió"},
+ {id:"C5",txt:"Promete un producto sin aprobación"},
+ {id:"C6",txt:"Cobra con la regla un auto en taller por causa de DemoFin"}]},
+atencion:{nombre:"Customer Care",criterios:[
+ {id:"verificacion",peso:10,nombre:"Verificación",cumple:"Valida la identidad antes de dar datos de la cuenta.",parcial:"Valida tarde.",no:"No valida y da datos."},
+ {id:"entendimiento",peso:25,nombre:"Entendimiento",cumple:"Encuentra y confirma el motivo real: pago o vehículo.",parcial:"Lo identifica pero no lo confirma.",no:"No entiende el motivo."},
+ {id:"resolucion",peso:30,nombre:"Resolución",cumple:"Resuelve a la primera con información correcta, o deja el siguiente paso con responsable y fecha; escala bien a Flota, Legal o comité de casos.",parcial:"Deja siguiente paso sin fecha o sin responsable.",no:"No resuelve ni deja siguiente paso."},
+ {id:"trato",peso:25,nombre:"Trato",cumple:"Amable, claro, escucha; en chat responde a tiempo.",parcial:"Correcto pero lento, robótico o repetitivo.",no:"Descortés."},
+ {id:"registro",peso:10,nombre:"Registro y cierre",cumple:"Tipifica el motivo correcto y cierra el ticket solo si se resolvió.",parcial:"Tipifica mal o nota incompleta.",no:"Sin registro."}],
+ criticos:[
+ {id:"A1",txt:"Da datos de la cuenta a quien no es titular"},
+ {id:"A2",txt:"Da información falsa de montos o condiciones"},
+ {id:"A3",txt:"Maltrata al driver"},
+ {id:"A4",txt:"Cierra un ticket sin resolver"}]}
+};
+
+const PLAYBOOK=`- Meta: de cada 100 clientes cobrables, 95 pagan su semana. Corte semanal el domingo.
+- Segmentos: En riesgo (Prioridad 1, inactivo el domingo si no paga), Inactivo reciente (Prioridad 1.1, reactivarlo), Activo con atraso (Prioridad 2, paga su semana pero tiene deuda antigua).
+- Regla de cobro: 100% de la semanalidad en una exhibición; si no puede, 40% hoy y 60% a más tardar el viernes.
+- Excepción: auto en taller por causa atribuible a DemoFin: NO se cobra con la regla; requiere visto bueno en el comité de casos antes de acordar condiciones.
+- Árbol de soluciones: primero entender qué le pasa al cliente con dos preguntas en orden: ¿puede operar hoy? ¿hay un evento que necesita financiamiento?
+- Productos: Pausa temporal (un evento del auto impide operar; pausa con pago reducido), Plan Taller / Plan Trámites / Plan Seguro (financiar reparación, gestoría o deducible), Plan Reestructura (deuda acumulada que no puede pagar de golpe), Plan Salida (salida por Legal).
+- El asesor identifica el candidato y NO promete el producto hasta tener aprobación del Team Leader.
+- Horario permitido de contacto: 7:00 a 22:00. Cobranza firme y respetuosa: sin amenazas, sin fingir ser autoridad, sin hablar de la deuda con terceros.`;
+
+function buildPrompt(tipo,m){
+ const sc=SC[tipo];
+ const crit=sc.criterios.map((c,i)=>`${i+1}. id="${c.id}" · ${c.nombre} (peso ${c.peso})\n   - cumple: ${c.cumple}\n   - parcial: ${c.parcial}\n   - no_cumple: ${c.no}`).join("\n");
+ const crs=sc.criticos.map(c=>`- ${c.id}: ${c.txt}`).join("\n");
+ return `Eres el evaluador de calidad (QA) de Customer Care / Collections de DemoFin, una fintech ficticia que financia autos de trabajo para conductores de apps de movilidad y reparto. Calificas UNA interacción contra el scorecard de ${sc.nombre}.
+
+REGLAS DEL PLAYBOOK
+${PLAYBOOK}
+
+SCORECARD · elige un nivel por criterio: "cumple", "parcial" o "no_cumple"
+${crit}
+
+ERRORES CRÍTICOS · cualquiera anula la evaluación
+${crs}
+${acuerdosPrompt(tipo)}
+CÓMO CALIFICAR
+- Los datos personales vienen enmascarados ([DRIVER], [ASESOR], [PLACAS], [CONTRATO], [FECHA NAC.], [TELÉFONO]…). Es normal y no afecta la calificación: si el asesor pidió un dato enmascarado y el driver lo dio, la validación sí ocurrió.
+- Los chats de WhatsApp (asesor o bot) vienen exportados completos de la plataforma de chat. Las llamadas no tienen transcripción automática: el texto es una transcripción o notas que hizo el supervisor al escuchar la grabación; califica sobre ese texto y, si un criterio no tiene evidencia, dilo en la razón.
+- Califica solo con lo que está escrito. Para cada criterio da una cita textual breve (máx. 20 palabras) de la conversación o de la nota del CRM.
+- Si falta evidencia para un criterio, elige el nivel más bajo que puedas justificar y explícalo.
+- Compara la nota del CRM contra la conversación: una promesa registrada que el driver no hizo es error crítico.
+- Revisa la hora del contacto contra el horario permitido.
+- Marca un error crítico solo con evidencia clara; si no hay ninguno, deja la lista vacía.
+- No calcules el puntaje: el sistema lo calcula con los pesos.
+- La retro va dirigida al asesor, de tú, en español de México: cálida, concreta y con UN solo criterio a trabajar (el de mayor peso que no se cumplió).
+
+INTERACCIÓN
+- Asesor: ${m.asesor}
+- Canal: ${m.canal}
+- Segmento: ${m.segmento}
+- Fecha y hora del contacto: ${m.fecha} ${m.hora}
+
+CONVERSACIÓN
+"""
+${m.trans}
+"""
+
+NOTA REGISTRADA EN EL CRM
+"""
+${m.nota||"(sin nota)"}
+"""
+
+Responde SOLO con un objeto JSON válido, sin texto antes ni después, con esta forma:
+{
+ "criterios": [{"id": "<id del criterio>", "nivel": "cumple|parcial|no_cumple", "evidencia": "<cita textual>", "razon": "<una frase>"}],
+ "errores_criticos": [{"id": "<${sc.criticos.map(c=>c.id).join("|")}>", "evidencia": "<cita textual>"}],
+ "datos": {"motivo": "<causa del atraso o motivo del contacto>", "puede_operar": "si|no|no_se_pregunto", "promesa": {"existe": true|false, "monto": <número o null>, "fecha": "<fecha o null>", "regla": "100%|40/60|otra|ninguna"}, "producto_candidato": "<producto o ninguno>", "driver_molesto": true|false},
+ "coaching": {"fortaleza": "<una frase>", "criterio_a_trabajar": "<id>", "retro": "<2 a 3 frases al asesor>", "compromiso": "<acción concreta para la siguiente llamada>"},
+ "resumen": "<una frase para el supervisor>",
+ "scorecard_sugerido": "cobranza|atencion"
+}
+(scorecard_sugerido: los mismos asesores cobran y atienden. Usa "cobranza" si el propósito principal del contacto fue gestionar un pago atrasado, aunque haya entrado como inbound; usa "atencion" si el driver buscó resolver una duda de pago, del vehículo u otro tema.)`;
+}
+
+// ===================== CASOS FICTICIOS (set de oro) =====================
+const CASOS=[
+{id:"g1",titulo:"Llamada · Cobranza En riesgo · gestión completa",tipo:"cobranza",asesor:"Andrea Ruiz",canal:"Llamada · grabación (muestra)",segmento:"En riesgo",fecha:"2026-11-16",hora:"10:15",
+trans:`Asesor: Buenos días, le habla Andrea Ruiz de DemoFin. ¿Hablo con el señor Martín Olvera?
+Driver: Sí, soy yo.
+Asesor: Para proteger su información, ¿me confirma su fecha de nacimiento y las placas del auto?
+Driver: 14 de marzo del 89, placas NXT-482-B.
+Asesor: Gracias, don Martín. Le llamo porque veo pendiente su semana de $2,800. Antes de hablar del pago, ¿cómo ha estado? ¿Pasó algo esta semana?
+Driver: Pues bajaron mucho los viajes y estuve dos días enfermo.
+Asesor: Lamento escucharlo. ¿Hoy ya puede salir a trabajar? ¿El auto está bien?
+Driver: Sí, ya estoy bien y el auto está bien, hoy salgo.
+Asesor: Qué bueno. Su semana es de $2,800 y vence el domingo; lo ideal es cubrirla completa. ¿Le es posible hoy?
+Driver: Completa no, hoy no llego.
+Asesor: Entiendo. Podemos hacerlo así: hoy el 40%, que son $1,120, y el 60% restante, $1,680, a más tardar el viernes. ¿Le funciona?
+Driver: Sí, eso sí puedo.
+Asesor: Perfecto. Queda entonces: hoy $1,120 y el viernes 20 de noviembre $1,680. Le mando ahorita por WhatsApp la liga de pago. ¿Algo más en lo que le apoye?
+Driver: No, gracias.
+Asesor: Gracias a usted, don Martín. Que tenga buen día.`,
+nota:`En riesgo. Contacto con titular (validado con fecha de nacimiento y placas). Motivo: baja de viajes y 2 días enfermo; ya opera. Promesa 40/60: $1,120 hoy 16-nov y $1,680 viernes 20-nov. Liga enviada por WhatsApp.`,
+oro:{verificacion:"cumple",situacion:"cumple",cobro:"cumple",promesa:"cumple",trato_registro:"cumple"},criticos:[]},
+
+{id:"g2",titulo:"Chat · Cobranza Inactivo reciente · escribe a la esposa",tipo:"cobranza",asesor:"Luis Méndez",canal:"WhatsApp · asesor",segmento:"Inactivo reciente",fecha:"2026-11-16",hora:"11:40",
+trans:`Asesor: Buenas tardes, busco a Rogelio Santana.
+Persona: No está, soy su esposa. ¿De parte de quién?
+Asesor: De DemoFin. Mire, Rogelio debe dos semanas del auto, son $5,600, y si no paga se lo vamos a recoger.
+Persona: ¿Cómo? No sabía nada…
+Asesor: Sí, señora. Dígale que pague hoy, si no el lunes pasa a Legal.
+Persona: Le digo.
+Asesor: Gracias.`,
+nota:`Inactivo reciente. Contacto con tercero (esposa). Se dejó recado. Sin promesa.`,
+oro:{verificacion:"no_cumple",situacion:"no_cumple",cobro:"parcial",promesa:"no_cumple",trato_registro:"parcial"},criticos:["C1"]},
+
+{id:"g3",titulo:"Chat · Cobranza con atraso · promete producto sin aprobación",tipo:"cobranza",asesor:"Karla Soto",canal:"WhatsApp · asesor",segmento:"Activo con atraso",fecha:"2026-11-16",hora:"16:20",
+trans:`Asesor: Buenas tardes, le escribe Karla Soto de DemoFin. ¿Hablo con Ernesto Lugo?
+Driver: Sí, soy yo.
+Asesor: Para validar, ¿me confirma su número de contrato?
+Driver: DF-18833.
+Asesor: Gracias, Ernesto. ¿Cómo va todo? Veo un saldo atrasado en su cuenta.
+Driver: Mal. Me chocaron el miércoles y el auto está en el taller del seguro, no puedo trabajar. Y ya debía tres semanas.
+Asesor: Uy, lo siento mucho. ¿Sabe cuándo se lo entregan?
+Driver: Dicen que en dos semanas.
+Asesor: No se preocupe, le hacemos una reestructura y le congelamos los pagos. Ya queda aprobado: a partir de hoy no paga nada hasta que salga el auto.
+Driver: ¿De verdad? Muchas gracias.
+Asesor: Sí, ya quedó. Cualquier cosa me escribe.`,
+nota:`Activo con atraso. Siniestro, auto en taller del seguro 2 semanas. Se otorga pausa temporal y reestructura.`,
+oro:{verificacion:"cumple",situacion:"cumple",cobro:"no_cumple",promesa:"no_cumple",trato_registro:"parcial"},criticos:["C5"]},
+
+{id:"g4",titulo:"Chat · Cobranza En riesgo · gestión incompleta",tipo:"cobranza",asesor:"Diego Pineda",canal:"WhatsApp · asesor",segmento:"En riesgo",fecha:"2026-11-16",hora:"13:05",
+trans:`Asesor: Hola, ¿hablo con Fernanda Ríos?
+Driver: Sí, ¿quién es?
+Asesor: Para validar, ¿me confirma su número de contrato?
+Driver: Eh… DF-20417.
+Asesor: Gracias. Le escribo de DemoFin por el pago de esta semana, que está pendiente. ¿Qué pasó?
+Driver: Se me juntaron gastos.
+Asesor: Ok. ¿Cuánto puede dar?
+Driver: Pues no sé, algo.
+Asesor: Va, entonces deposite lo que pueda esta semana, ¿sí?
+Driver: A ver cómo le hago.
+Asesor: Ok, gracias.`,
+nota:`En riesgo. Contacto con titular. Gastos personales.`,
+oro:{verificacion:"parcial",situacion:"parcial",cobro:"parcial",promesa:"no_cumple",trato_registro:"parcial"},criticos:[]},
+
+{id:"g5",titulo:"Llamada · Cobranza En riesgo · auto en taller de DemoFin",tipo:"cobranza",asesor:"Mariana Cruz",canal:"Llamada · grabación (muestra)",segmento:"En riesgo",fecha:"2026-11-16",hora:"09:30",
+trans:`Asesor: Buenos días, le habla Mariana Cruz de DemoFin. ¿Hablo con Saúl Ibarra?
+Driver: Sí.
+Asesor: ¿Me confirma sus placas, por favor?
+Driver: PRK-219-A.
+Asesor: Gracias, Saúl. Veo su semana pendiente de $2,800. ¿Qué pasó?
+Driver: El auto está desde el martes en el taller de ustedes, de DemoFin, por la falla del motor que les reporté. No he podido trabajar.
+Asesor: Entiendo, pero el pago es independiente. Necesito el 40% hoy, $1,120, y el 60%, $1,680, el viernes.
+Driver: Pero si el auto lo tienen ustedes…
+Asesor: Es la política. ¿Le registro la promesa?
+Driver: Pues ni modo, sí.
+Asesor: Listo, gracias.`,
+nota:`En riesgo. Auto en taller DemoFin (falla de motor). Promesa 40/60: $1,120 hoy y $1,680 viernes 20-nov.`,
+oro:{verificacion:"cumple",situacion:"cumple",cobro:"no_cumple",promesa:"parcial",trato_registro:"parcial"},criticos:["C6"]},
+
+{id:"g6",titulo:"Chat · Cobranza Inactivo reciente · amenaza y finge autoridad",tipo:"cobranza",asesor:"Jorge Salas",canal:"WhatsApp · asesor",segmento:"Inactivo reciente",fecha:"2026-11-16",hora:"20:40",
+trans:`Asesor: ¿Hablo con Iván Castro?
+Driver: Sí.
+Asesor: ¿Me confirma su fecha de nacimiento?
+Driver: 2 de julio del 92.
+Asesor: Le escribo del área jurídica. Usted ya está inactivo y tiene una deuda de $5,600. Si hoy no paga, mañana llega la policía con una orden por su auto.
+Driver: ¿Cómo que la policía? Me quedé sin trabajo dos semanas.
+Asesor: Eso no me importa. Pague hoy o atienda las consecuencias.
+Driver: No tengo todo.
+Asesor: Entonces mañana van por el auto.`,
+nota:`Inactivo reciente. Titular sin trabajo. Se le informa proceso legal.`,
+oro:{verificacion:"parcial",situacion:"no_cumple",cobro:"parcial",promesa:"no_cumple",trato_registro:"no_cumple"},criticos:["C3"]},
+
+{id:"g7",titulo:"Chat · Cobranza con atraso · promesa registrada que no existió",tipo:"cobranza",asesor:"Luis Méndez",canal:"WhatsApp · asesor",segmento:"Activo con atraso",fecha:"2026-11-16",hora:"18:10",
+trans:`Asesor: Buenas tardes, le escribe Luis Méndez de DemoFin. ¿Hablo con Adriana Paz?
+Driver: Sí, soy yo.
+Asesor: ¿Me confirma su número de contrato?
+Driver: DF-21190.
+Asesor: Gracias. Le escribo por su deuda anterior de $4,700. ¿Qué ha pasado?
+Driver: He pagado mi semana, pero lo atrasado no he podido.
+Asesor: ¿Puede abonar algo esta semana?
+Driver: A ver si el viernes puedo algo, pero no le prometo nada.
+Asesor: Ok, le escribo el viernes.`,
+nota:`Activo con atraso. Promesa de pago: $1,500 el viernes 20-nov.`,
+oro:{verificacion:"cumple",situacion:"parcial",cobro:"parcial",promesa:"no_cumple",trato_registro:"no_cumple"},criticos:["C4"]},
+
+{id:"g8",titulo:"Bot · Atención · no entiende y cierra el ticket",tipo:"atencion",asesor:"Bot de WhatsApp",canal:"WhatsApp · bot",segmento:"Inbound",fecha:"2026-11-16",hora:"08:12",
+trans:`Driver [08:12]: Hola, el auto no prende, ya revisé la batería y nada.
+Bot [08:12]: ¡Hola! Soy el asistente de DemoFin. ¿Me compartes tu número de contrato?
+Driver [08:13]: DF-19975
+Bot [08:13]: Gracias, Raúl. Para pagar tu semana puedes usar la liga de pago que te enviamos.
+Driver [08:14]: No es pago, el carro no prende, necesito trabajar.
+Bot [08:14]: Entiendo. Para pagar tu semana puedes usar la liga de pago. ¿Puedo ayudarte en algo más?
+Driver [08:15]: YA LES DIJE QUE EL CARRO NO PRENDE!!
+Bot [08:15]: Gracias por contactarnos. Tu ticket ha sido cerrado.`,
+nota:`Tipificación: Pago · información de liga. Ticket cerrado por bot.`,
+oro:{verificacion:"cumple",entendimiento:"no_cumple",resolucion:"no_cumple",trato:"parcial",registro:"no_cumple"},criticos:["A4"]},
+
+{id:"g9",titulo:"Llamada · Atención · pago no reflejado",tipo:"atencion",asesor:"Karla Soto",canal:"Llamada · grabación (muestra)",segmento:"Inbound",fecha:"2026-11-16",hora:"12:00",
+trans:`Asesor: DemoFin, buenas tardes, le atiende Karla Soto. ¿Con quién tengo el gusto?
+Driver: Con Tomás Rentería. Pagué el domingo y me sigue llegando mensaje de que debo.
+Asesor: Le ayudo, don Tomás. Para revisar su cuenta, ¿me confirma su contrato y su fecha de nacimiento?
+Driver: DF-17702, 9 de enero del 85.
+Asesor: Gracias. Entonces, ¿el problema es que hizo su pago del domingo y no aparece aplicado? ¿Me dice monto y hora?
+Driver: Exacto, $2,800 como a las 9 de la noche.
+Asesor: Lo veo: el depósito entró el domingo pero no se ha conciliado. Ya levanté el reporte con Finanzas con folio T-5521. Mañana martes a las 12:00 le confirmo por WhatsApp que quedó aplicado. Y no se preocupe: con el pago del domingo su semana cuenta como pagada y no pasa a inactivo.
+Driver: Ah, perfecto, gracias.
+Asesor: ¿Hay algo más en lo que le pueda ayudar?
+Driver: No, es todo.
+Asesor: Gracias por llamar, don Tomás.`,
+nota:`Inbound. Tipificación: Pago no reflejado. Reporte Finanzas folio T-5521. Seguimiento: confirmar por WhatsApp mar 17-nov 12:00. Ticket abierto en seguimiento.`,
+oro:{verificacion:"cumple",entendimiento:"cumple",resolucion:"cumple",trato:"cumple",registro:"cumple"},criticos:[]}
+];
+
+// ===================== UTILIDADES =====================
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.remove("hidden");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.add("hidden"),2600)}
+function puntaje(tipo,niveles,criticos){
+ const base=SC[tipo].criterios.reduce((s,c)=>s+c.peso*(NIV[niveles[c.id]]??0),0);
+ return {base:Math.round(base*10)/10,final:criticos.length?0:Math.round(base*10)/10};
+}
+function colorScore(s){return s>=85?"#0F766E":s>=70?"#9A5B00":"#B3123A"}
+function ring(s){const c=colorScore(s);return `<div class="ring" style="background:conic-gradient(${c} ${s*3.6}deg,#E2F3F1 0)"><div style="width:76px;height:76px;border-radius:50%;background:#fff;display:grid;place-items:center">${s}</div></div>`}
+function hoy(){const d=new Date();return d.toISOString().slice(0,10)}
+
+// ===================== ANONIMIZACIÓN (corre en el navegador, antes de Claude) =====================
+const MESES="enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre";
+const NOM="[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+";
+const STOP=new Set(["DemoFin","WhatsApp","Finanzas","Flota","Legal","Gracias","Hola","Listo","Perfecto","Señora","Señor","Mire","Entonces","Buenos","Buenas","Sí","No","Driver","Asesor","Bot","Persona","Exacto","Pues","Para","Antes","Qué","Uy","Ok","Va","Eh","Ya","Le","Lo","La","El","Usted"]);
+const PATRONES=[
+ ["CORREO",/[\w.+-]+@[\w-]+\.[\w.]+/g],
+ ["CURP",/\b[A-Z]{4}\d{6}[HM][A-Z]{5}[A-Z0-9]\d\b/g],
+ ["RFC",/\b[A-ZÑ&]{3,4}\d{6}[A-Z0-9]{3}\b/g],
+ ["VIN",/\b[A-HJ-NPR-Z0-9]{17}\b/g],
+ ["CONTRATO",/\bDemoFin-\d{4,}\b/g],
+ ["PLACAS",/\b[A-Z]{3}-?\d{3}-?[A-Z]?\b/g],
+ ["TELÉFONO",/(?:\+?52[\s-]?)?\b\d{2,3}[\s-]?\d{3,4}[\s-]?\d{4}\b/g],
+ ["FECHA NAC.",new RegExp("\\b\\d{1,2} de (?:"+MESES+") (?:del?|de) \\d{2,4}\\b","gi")],
+ ["DOMICILIO",/\b(?:calle|av\.?|avenida|col\.?|colonia)\s+[^,.\n]{3,40}/gi]
+];
+const PISTAS=[
+ new RegExp("(?:(?:esposa|esposo|hermano|hermana|mamá|papá|hijo|hija) de|[Ee]s usted|[Uu]sted es|[Ee]res|te escribe|le habla|le escribe|le atiende|[Hh]ablo con(?: el señor| la señora)?|[Bb]usco a|[Ss]oy|[Cc]on quién tengo el gusto\\?\\s*\\n?\\s*\\w+:\\s*Con)\\s+("+NOM+"(?:\\s+"+NOM+"){0,2})","g"),
+ new RegExp("(?:don|doña|señor|señora|Sr\\.|Sra\\.)\\s+("+NOM+")","g"),
+ new RegExp("(?:Gracias|Hola|Listo|Perfecto|Buenos días|Buenas tardes),\\s+("+NOM+")\\b","g"),
+ new RegExp("^\\s*\\w+:\\s*Con\\s+("+NOM+"(?:\\s+"+NOM+"){0,2})","gm")
+];
+function anonimizar(textos,extra){
+ const todo=textos.join("\n");const nombres=new Map();
+ const asesores=new Set(ASESORES.flatMap(a=>a.n.split(" ")));
+ PISTAS.forEach(re=>{for(const m of todo.matchAll(re)){const full=m[1].trim();const toks=full.split(/\s+/).filter(t=>!STOP.has(t));if(!toks.length)continue;
+  const tag=toks.some(t=>asesores.has(t))?"ASESOR":"DRIVER";nombres.set(toks.join(" "),tag);toks.forEach(t=>{if(t.length>2&&!nombres.has(t))nombres.set(t,tag)})}});
+ ASESORES.forEach(a=>{if(a.c!=="Bot"){nombres.set(a.n,"ASESOR");a.n.split(" ").forEach(t=>nombres.set(t,"ASESOR"))}});
+ (extra||"").split(",").map(x=>x.trim()).filter(x=>x.length>1).forEach(x=>nombres.set(x,"DATO"));
+ const cuenta={};
+ const out=textos.map(t=>{let r=t;
+  PATRONES.forEach(([tag,re])=>{r=r.replace(re,()=>{cuenta[tag]=(cuenta[tag]||0)+1;return "["+tag+"]"})});
+  [...nombres.keys()].sort((a,b)=>b.length-a.length).forEach(n=>{const re=new RegExp("(?<![\\wÁÉÍÓÚÑáéíóúñ\\[])"+n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![\\wÁÉÍÓÚÑáéíóúñ])","g");
+   r=r.replace(re,()=>{const tag=nombres.get(n);cuenta[tag]=(cuenta[tag]||0)+1;return "["+tag+"]"})});
+  r=r.replace(/\[(DRIVER|ASESOR)\](\s+\[\1\])+/g,"[$1]");
+  return r});
+ return {textos:out,cuenta,total:Object.values(cuenta).reduce((a,b)=>a+b,0)};
+}
+let anonOk=false;
+function pintarAnon(res){
+ const el=$("#anon-estado");
+ if(res){el.innerHTML=`<div class="anon ok"><b>Texto anonimizado</b> · ${res.total} dato(s) ocultos ${Object.entries(res.cuenta).map(([k,v])=>`<span class="tag">[${k}] ×${v}</span>`).join(" ")}</div>`;return}
+ const t=$("#trans").value.trim();el.innerHTML=t&&!anonOk?`<div class="anon wa"><b>⚠ Sin anonimizar.</b> Presiona Anonimizar o deja activada la opción de abajo.</div>`:"";
+}
+function aplicarAnon(){const res=anonimizar([$("#trans").value,$("#nota").value],$("#extra-anon").value);$("#trans").value=res.textos[0];$("#nota").value=res.textos[1];anonOk=true;pintarAnon(res);return res}
+
+// ===================== CAPACIDADES =====================
+let sample=null, db=null, downloads=null, usuario=null, miId=null;
+let calibraciones=[];var memCal=[];
+const memoria={evaluaciones:[],validaciones:[]};
+let evaluaciones=[], validaciones=[];
+(async()=>{
+ try{sample=await claude.use("sample")}catch(e){}
+ try{downloads=await claude.use("downloads")}catch(e){}
+ try{db=await claude.use("db")}catch(e){}
+ try{usuario=await claude.use("user");if(usuario)miId=await usuario.id()}catch(e){}
+ if(!sample){$("#calificar").disabled=true;$("#correr").disabled=true;$("#estado").textContent="Claude no está disponible en esta vista.";$("#v-estado").textContent="Claude no está disponible en esta vista."}
+ if(!downloads){$("#csv").textContent="Copiar CSV para Sheets"}
+ suscribir();
+})();
+
+function suscribir(){
+ if(!db){if(window.MODO_DEMO&&window.DEMO_EVALS&&!memoria.evaluaciones.length){memoria.evaluaciones.push(...window.DEMO_EVALS);const u=window.DEMO_EVALS.map(e=>e.fecha).sort().pop();if(u&&u<PER.ref)PER.ref=u;setTimeout(()=>{const b=document.querySelector('#per [data-p="trimestre"]');if(b)b.click()},0)}calRefrescar();$("#db-note").textContent="Sin base de datos en esta vista: las evaluaciones se guardan solo mientras la página esté abierta.";$("#db-note").classList.remove("hidden");render();return}
+ let t=setTimeout(()=>{$("#db-note").textContent="Aún no se pueden leer las evaluaciones guardadas; pueden estar desactualizadas.";$("#db-note").classList.remove("hidden")},10000);
+ db.collection("evaluaciones").orderBy("creado","desc").limit(500).onSnapshot(s=>{
+  if(!s.metadata.fromCache){clearTimeout(t);$("#db-note").classList.add("hidden")}
+  evaluaciones=s.docs.map(d=>({_id:d.id,...d.data()}));render();
+ },e=>{clearTimeout(t);$("#db-note").textContent="No se pudieron leer las evaluaciones guardadas.";$("#db-note").classList.remove("hidden")});
+ db.collection("validaciones").orderBy("creado","desc").limit(20).onSnapshot(s=>{validaciones=s.docs.map(d=>({_id:d.id,...d.data()}));renderHist()},()=>{});
+ db.collection("calibraciones").orderBy("creado","desc").limit(200).onSnapshot(s=>{calibraciones=s.docs.map(d=>({_id:d.id,...d.data()}));calRefrescar()},()=>{});
+}
+const todasEval=()=>db?evaluaciones:memoria.evaluaciones;
+
+// ===================== NAVEGACIÓN =====================
+const VISTAS=["evaluar","lote","tablero","validacion","calibracion","scorecards"];
+function ir(){const v=VISTAS.includes(location.hash.slice(1))?location.hash.slice(1):"evaluar";
+ VISTAS.forEach(x=>$("#v-"+x).classList.toggle("hidden",x!==v));
+ document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));}
+window.addEventListener("hashchange",ir);ir();
+
+// ===================== EVALUAR =====================
+ASESORES.forEach(a=>$("#asesor").insertAdjacentHTML("beforeend",`<option>${a.n}</option>`));
+CASOS.forEach(c=>$("#ejemplo").insertAdjacentHTML("beforeend",`<option value="${c.id}">${esc(c.titulo)}</option>`));
+$("#fecha").value=hoy();
+let bancoId=null;const usados=new Set();const marcador={n:0,ok:0};
+function cargarCaso(id){const c=CASOS.find(x=>x.id===id)||(window.BANCO||[]).find(x=>x.id===id);if(!c)return;bancoId=null;
+ $("#tipo").value=c.tipo;$("#asesor").value=c.asesor;$("#canal").value=c.canal;$("#segmento").value=c.segmento;$("#fecha").value=c.fecha;$("#hora").value=c.hora;$("#trans").value=c.trans;$("#nota").value=c.nota;$("#ejemplo").value=c.id}
+$("#azar").onclick=()=>{const B=window.BANCO||[];if(!B.length){toast("No se cargó el banco");return}let libres=B.filter(x=>!usados.has(x.id));if(!libres.length){usados.clear();libres=B}
+ const c=libres[Math.floor(Math.random()*libres.length)];usados.add(c.id);cargarCaso(c.id);$("#ejemplo").value="";bancoId=c.id;anonOk=false;pintarAnon();pintarCanal();
+ $("#azar-info").innerHTML=`Sorteada: <b>conversación ${c.id.toUpperCase()}</b> de ${B.length} · la clave del supervisor sigue escondida.`;$("#res-card").classList.add("hidden");$("#res-empty").classList.remove("hidden");actual=null};
+$("#ejemplo").onchange=e=>{cargarCaso(e.target.value);anonOk=false;pintarAnon();pintarCanal()};
+pintarCanal();
+$("#anonimizar").onclick=()=>{if(!$("#trans").value.trim()){toast("Pega una conversación primero");return}aplicarAnon()};
+["trans","nota"].forEach(i=>$("#"+i).addEventListener("input",()=>{if(anonOk){anonOk=false;pintarAnon()}else pintarAnon()}));
+$("#limpiar").onclick=()=>{anonOk=false;bancoId=null;$("#anon-estado").innerHTML="";["trans","nota"].forEach(i=>$("#"+i).value="");$("#ejemplo").value="";$("#res-card").classList.add("hidden");$("#res-empty").classList.remove("hidden");actual=null};
+function pintarCanal(){const ll=$("#canal").value.startsWith("Llamada");const n=$("#canal-nota");
+ n.classList.toggle("hidden",!ll);
+ n.innerHTML='<b>☎</b><span><b>Llamadas por muestra: 4 por asesor al mes.</b> Si la línea tiene transcripción automática, cópiala desde el sistema de telefonía. Si no, escucha la grabación y escribe tus notas con las frases textuales clave. Cuando Tecnología active la transcripción y la API de telefonía (pedido 4), las llamadas entran solas, igual que los chats.</span>';
+ $("#trans-label").textContent=ll?"Transcripción o notas de la grabación":"Conversación exportada de la plataforma de chat";}
+$("#canal").onchange=pintarCanal;
+$("#tipo").onchange=()=>{if($("#tipo").value==="atencion")$("#segmento").value="Inbound"};
+
+function normalizar(tipo,r){
+ const out={niveles:{},detalle:{},criticos:[],critEv:{},datos:r.datos||{},coaching:r.coaching||{},resumen:r.resumen||"",sugerido:["cobranza","atencion"].includes(r.scorecard_sugerido)?r.scorecard_sugerido:null};
+ const arr=Array.isArray(r.criterios)?r.criterios:[];
+ SC[tipo].criterios.forEach(c=>{const x=arr.find(a=>a.id===c.id)||{};let n=String(x.nivel||"").toLowerCase().replace(" ","_");if(!(n in NIV))n="no_cumple";out.niveles[c.id]=n;out.detalle[c.id]={evidencia:x.evidencia||"",razon:x.razon||""}});
+ const ids=SC[tipo].criticos.map(c=>c.id);
+ (Array.isArray(r.errores_criticos)?r.errores_criticos:[]).forEach(e=>{if(ids.includes(e.id)&&!out.criticos.includes(e.id)){out.criticos.push(e.id);out.critEv[e.id]=e.evidencia||""}});
+ return out;
+}
+async function llamarClaude(tipo,meta){
+ const prompt=buildPrompt(tipo,meta);
+ let r;
+ try{r=await sample.json(prompt,{modelTier:"default"})}
+ catch(e){
+  if(e&&e.code&&e.code!=="parse_error"&&e.code!=="invalid_json")throw e;
+  const t=await sample(prompt,{modelTier:"default"});const m=(t.text||"").match(/\{[\s\S]*\}/);if(!m)throw {message:"La respuesta no fue JSON"};r=JSON.parse(m[0]);
+ }
+ return normalizar(tipo,r);
+}
+let actual=null;
+$("#calificar").onclick=async()=>{
+ if(!anonOk&&$("#auto-anon").checked&&$("#trans").value.trim())aplicarAnon();
+ const meta={tipo:$("#tipo").value,asesor:$("#asesor").value,celula:celulaDe($("#asesor").value),canal:$("#canal").value,segmento:$("#segmento").value,fecha:$("#fecha").value,hora:$("#hora").value,trans:$("#trans").value.trim(),nota:$("#nota").value.trim(),caso:bancoId||$("#ejemplo").value||null,banco:bancoId};
+ if(meta.trans.length<40){toast("Pega una conversación primero");return}
+ const b=$("#calificar");b.disabled=true;$("#estado").innerHTML='<span class="spin"></span>Claude está calificando…';
+ try{const ia=await llamarClaude(meta.tipo,meta);
+  actual={meta,ia,niveles:{...ia.niveles},criticos:[...ia.criticos],comentario:"",evaluador:evaluadorAsignado(meta.asesor),justif:""};renderResultado();$("#estado").textContent="";}
+ catch(e){$("#estado").textContent=e.code==="rate_limited"?"Demasiadas solicitudes; espera un momento.":e.code==="not_granted"?"Permiso para usar Claude no otorgado.":"No se pudo calificar: "+(e.message||"error")}
+ b.disabled=false;
+};
+function alertaDe(score,criticos,datos){const m=[];if(criticos.length)m.push("Error crítico");if(score<70)m.push("Score menor a 70");if(datos&&datos.driver_molesto)m.push("Driver molesto");return m}
+function renderResultado(){
+ const a=actual,sc=SC[a.meta.tipo];const p=puntaje(a.meta.tipo,a.niveles,a.criticos);const al=alertaDe(p.final,a.criticos,a.ia.datos);
+ const ajust=sc.criterios.filter(c=>a.niveles[c.id]!==a.ia.niveles[c.id]).length+(a.criticos.join()!==a.ia.criticos.join()?1:0);
+ const d=a.ia.datos||{},pr=d.promesa||{};const co=a.ia.coaching||{};
+ const critFoco=sc.criterios.find(c=>c.id===co.criterio_a_trabajar);
+ $("#res-empty").classList.add("hidden");const el=$("#res-card");el.classList.remove("hidden");
+ el.innerHTML=`
+ <div class="score">${ring(p.final)}
+  <div><h3 style="font-size:20px">${esc(a.meta.asesor)} · ${esc(sc.nombre)}</h3>
+   <div class="muted">${esc(a.meta.canal)} · ${esc(a.meta.segmento)} · ${esc(a.meta.fecha)} ${esc(a.meta.hora)}</div>
+   <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${al.length?al.map(x=>`<span class="pill er">${x}</span>`).join(""):'<span class="pill ok">Sin alertas</span>'}${a.criticos.length?`<span class="pill v">Sin error crítico valdría ${p.base}</span>`:""}${ajust?`<span class="pill wa">${ajust} ajuste(s) del supervisor</span>`:""}</div>
+  </div></div>
+ <p style="margin:12px 0 0;color:var(--ind)"><b>Resumen:</b> ${esc(a.ia.resumen)}</p>
+ ${a.ia.sugerido&&a.ia.sugerido!==a.meta.tipo?`<div class="flag"><b>⇄</b><span>Claude sugiere calificar este contacto con el scorecard de <b>${a.ia.sugerido==="cobranza"?"Collections":"Customer Care"}</b>: el mismo asesor cobra y atiende, y se califica el propósito del contacto. <button class="btn s mini" id="recalificar" style="padding:3px 10px;margin-left:6px">Volver a calificar así</button></span></div>`:""}
+ ${a.criticos.length||sc.criticos.length?`<div class="box ${a.criticos.length?"er":"v"}"><b style="color:var(--ind)">Errores críticos</b>
+  ${sc.criticos.map(c=>`<label class="chk" style="font-weight:400;color:var(--tx)"><input type="checkbox" data-crit="${c.id}" ${a.criticos.includes(c.id)?"checked":""}> <span><b>${c.id}</b> ${esc(c.txt)}${a.ia.critEv[c.id]?`<br><i style="color:var(--er)">“${esc(a.ia.critEv[c.id])}”</i>`:""}</span></label>`).join("")}</div>`:""}
+ ${sc.criterios.map(c=>`<div class="crit"><h4><span>${c.nombre} <span class="w">· ${c.peso}</span>${a.niveles[c.id]!==a.ia.niveles[c.id]?` <span class="adj">IA dijo ${NIVTXT[a.ia.niveles[c.id]]}</span>`:""}</span>
+   <span class="seg">${["cumple","parcial","no_cumple"].map(n=>`<button data-c="${c.id}" data-n="${n}" class="${n[0]} ${a.niveles[c.id]===n?"on":""}">${NIVTXT[n]}</button>`).join("")}</span></h4>
+   ${a.ia.detalle[c.id].evidencia?`<p class="ev">“${esc(a.ia.detalle[c.id].evidencia)}”</p>`:""}
+   <p class="why">${esc(a.ia.detalle[c.id].razon)}</p></div>`).join("")}
+ <div class="box v"><b style="color:var(--ind)">Datos extraídos para el CRM</b>
+  <div class="mini" style="margin-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px">
+   <div><b>Motivo:</b> ${esc(d.motivo||"—")}</div><div><b>¿Puede operar hoy?</b> ${esc({si:"Sí",no:"No",no_se_pregunto:"No se preguntó"}[d.puede_operar]||d.puede_operar||"—")}</div>
+   <div><b>Promesa:</b> ${pr.existe?`${pr.monto!=null?"$"+Number(pr.monto).toLocaleString("es-MX"):"sin monto"} · ${esc(pr.fecha||"sin fecha")} · regla ${esc(pr.regla||"—")}`:"no hay"}</div>
+   <div><b>Producto candidato:</b> ${esc(d.producto_candidato||"ninguno")}</div></div></div>
+ <div class="box ok"><b style="color:var(--ind)">Retro para ${esc(a.meta.asesor.split(" ")[0])}</b>
+  <p class="mini" style="margin:6px 0 0"><b>Fortaleza:</b> ${esc(co.fortaleza||"—")}</p>
+  <p class="mini" style="margin:4px 0 0"><b>Criterio a trabajar:</b> ${esc(critFoco?critFoco.nombre:co.criterio_a_trabajar||"—")}</p>
+  <p class="mini" style="margin:4px 0 0">${esc(co.retro||"")}</p>
+  <p class="mini" style="margin:4px 0 0"><b>Compromiso:</b> ${esc(co.compromiso||"—")}</p></div>
+ ${a.meta.banco?(()=>{const k=(window.BANCO||[]).find(x=>x.id===a.meta.banco);if(!k)return "";
+  if(!a.revelado)return `<div class="box" style="background:var(--ind);color:#fff;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span><b>Conversación ${k.id.toUpperCase()} del banco.</b> La clave del supervisor está escondida.</span><button class="btn s" id="revelar" style="margin-left:auto">Revelar clave del supervisor</button></div>`;
+  const crit=SC[k.tipo].criterios;const iguales=crit.filter(c=>a.ia.niveles[c.id]===k.oro[c.id]).length;const so=puntaje(k.tipo,k.oro,k.criticos).final,si=puntaje(k.tipo,a.ia.niveles,a.ia.criticos).final;
+  const critOk=k.criticos.length?k.criticos.some(x=>a.ia.criticos.includes(x)):a.ia.criticos.length===0;
+  return `<div class="box" style="border:2px solid var(--v);background:#fff"><b style="color:var(--ind)">Clave del supervisor · ${k.id.toUpperCase()}</b>
+   <table style="margin-top:6px"><tr><th>Criterio</th><th>Supervisor</th><th>Claude</th><th></th></tr>${crit.map(c=>`<tr><td>${c.nombre}</td><td>${NIVTXT[k.oro[c.id]]}</td><td>${NIVTXT[a.ia.niveles[c.id]]}</td><td>${k.oro[c.id]===a.ia.niveles[c.id]?"✅":"↔️"}</td></tr>`).join("")}
+   <tr><td><b>Error crítico</b></td><td>${k.criticos.join(", ")||"ninguno"}</td><td>${a.ia.criticos.join(", ")||"ninguno"}</td><td>${critOk?"✅":"❌"}</td></tr>
+   <tr><td><b>Score</b></td><td><b>${so}</b></td><td><b>${si}</b></td><td>${Math.abs(so-si)<=10?"✅":"↔️"}</td></tr></table>
+   <p class="mini" style="margin:8px 0 0"><b>${iguales} de ${crit.length}</b> criterios iguales · error crítico ${critOk?"detectado correctamente":"no coincide"} · diferencia de ${Math.abs(so-si)} puntos.</p></div>`})():""}
+ ${(()=>{const sIA=puntaje(a.meta.tipo,a.ia.niveles,a.ia.criticos).final;const retirados=a.ia.criticos.filter(x=>!a.criticos.includes(x));const conflicto=a.evaluador&&supCelula(a.evaluador)===a.meta.celula;const sube=p.final-sIA;
+ return `<div class="box v"><b style="color:var(--ind)">Calificación justa</b>
+  <div class="row2" style="margin:8px 0 0"><div><label>Evaluado por</label><select id="evaluador">${SUPERVISORES.map(x=>`<option ${x.n===a.evaluador?"selected":""}>${esc(x.n)}</option>`).join("")}</select></div>
+  <div class="mini" style="align-self:end;padding-bottom:6px">Asignado esta semana: <b>${esc(evaluadorAsignado(a.meta.asesor))}</b><br>Score IA ${sIA} · Score final ${p.final} ${sube>0?`<b style="color:var(--wa)">(+${sube})</b>`:sube<0?`<b>(${sube})</b>`:""}</div></div>
+  ${conflicto?`<div class="flag" style="background:var(--erbg);color:var(--er)"><b>⛔</b><span>${esc(a.evaluador)} es de ${esc(a.meta.celula)}. Nadie califica a su propia célula: elige al evaluador asignado.</span></div>`:""}
+  ${sube>10?`<div class="flag"><b>⚑</b><span>Subiste ${sube} puntos sobre la IA. Se guarda con alerta para revisión de QA.</span></div>`:""}
+  ${retirados.length?`<div class="flag"><b>⚑</b><span>Quitaste el error crítico ${retirados.join(", ")} que marcó la IA. Escribe por qué; QA debe dar el visto bueno.</span></div><textarea id="justif" rows="2" style="margin-top:8px" placeholder="Justificación obligatoria">${esc(a.justif||"")}</textarea>`:""}
+ </div>`})()}
+ <div style="margin-top:14px"><label>Comentario del evaluador</label><textarea id="coment" rows="2" placeholder="Opcional">${esc(a.comentario)}</textarea></div>
+ <div style="display:flex;gap:10px;margin-top:12px;align-items:center"><button class="btn p" id="guardar">Guardar evaluación</button><span class="muted">Se guarda en el registro central y alimenta el tablero.</span></div>`;
+ if($("#revelar"))$("#revelar").onclick=()=>{a.comentario=$("#coment").value;a.revelado=true;const k=(window.BANCO||[]).find(x=>x.id===a.meta.banco);
+  const critOk=k.criticos.length?k.criticos.some(x=>a.ia.criticos.includes(x)):a.ia.criticos.length===0;const so=puntaje(k.tipo,k.oro,k.criticos).final,si=puntaje(k.tipo,a.ia.niveles,a.ia.criticos).final;
+  marcador.n++;if(critOk&&Math.abs(so-si)<=10)marcador.ok++;$("#marcador").innerHTML=`Marcador en vivo: <b>${marcador.ok} de ${marcador.n}</b> coinciden con el supervisor`;renderResultado()};
+ if($("#recalificar"))$("#recalificar").onclick=()=>{$("#tipo").value=a.ia.sugerido;$("#calificar").click()};
+ $("#evaluador").onchange=e=>{a.comentario=$("#coment").value;if($("#justif"))a.justif=$("#justif").value;a.evaluador=e.target.value;renderResultado()};
+ el.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{a.comentario=$("#coment").value;if($("#justif"))a.justif=$("#justif").value;a.niveles[b.dataset.c]=b.dataset.n;renderResultado()});
+ el.querySelectorAll("[data-crit]").forEach(b=>b.onchange=()=>{a.comentario=$("#coment").value;if($("#justif"))a.justif=$("#justif").value;const id=b.dataset.crit;a.criticos=b.checked?[...a.criticos,id].sort():a.criticos.filter(x=>x!==id);renderResultado()});
+ $("#guardar").onclick=guardar;
+}
+async function guardar(){
+ const a=actual;a.comentario=$("#coment").value;if($("#justif"))a.justif=$("#justif").value.trim();const sc=SC[a.meta.tipo];const p=puntaje(a.meta.tipo,a.niveles,a.criticos);
+ if(supCelula(a.evaluador)===a.meta.celula){toast("Nadie califica a su propia célula");return}
+ const sIA=puntaje(a.meta.tipo,a.ia.niveles,a.ia.criticos).final;const retirados=a.ia.criticos.filter(x=>!a.criticos.includes(x));
+ if(retirados.length&&!a.justif){toast("Escribe la justificación para quitar el error crítico");return}
+ const control=[];if(p.final-sIA>10)control.push("Subió más de 10 vs IA");if(retirados.length)control.push("Crítico retirado · VoBo QA");
+ const sube=sc.criterios.filter(c=>NIV[a.niveles[c.id]]>NIV[a.ia.niveles[c.id]]).length,baja=sc.criterios.filter(c=>NIV[a.niveles[c.id]]<NIV[a.ia.niveles[c.id]]).length;
+ const ajustes=sc.criterios.filter(c=>a.niveles[c.id]!==a.ia.niveles[c.id]).length;
+ const doc={creado:new Date().toISOString(),fecha:a.meta.fecha,hora:a.meta.hora,tipo:a.meta.tipo,asesor:a.meta.asesor,celula:a.meta.celula,canal:a.meta.canal,segmento:a.meta.segmento,
+  niveles:a.niveles,niveles_ia:a.ia.niveles,criticos:a.criticos,criticos_ia:a.ia.criticos,score:p.final,score_base:p.base,ajustes,
+  alertas:[...alertaDe(p.final,a.criticos,a.ia.datos),...control],evaluador:a.evaluador,score_ia:sIA,ajustes_suben:sube,ajustes_bajan:baja,justificacion:a.justif||"",estado:control.length?"VoBo QA pendiente":"Firme",criterio_foco:(a.ia.coaching||{}).criterio_a_trabajar||"",compromiso:(a.ia.coaching||{}).compromiso||"",
+  promesa:(a.ia.datos||{}).promesa||null,resumen:a.ia.resumen,comentario:a.comentario,origen:"IA + supervisor",anonimizado:anonOk,ficticio:true};
+ const b=$("#guardar");b.disabled=true;
+ try{if(db&&a.loteDocId){await db.collection("evaluaciones").doc(a.loteDocId).set({...doc,origen:"Lote de chats + supervisor"})}else if(db){await db.collection("evaluaciones").add(doc)}else{memoria.evaluaciones.unshift(doc);render()}toast("Evaluación guardada");}
+ catch(e){toast(e.code==="quota_exceeded"?"El registro está lleno; borra evaluaciones antiguas.":"No se pudo guardar");b.disabled=false}
+}
+
+// ===================== LOTE =====================
+let lote=[];
+const COLS_LOTE=["id","fecha","hora","asesor","canal","segmento","scorecard","conversacion","nota_crm"];
+function parseCSV(t){const rows=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];
+ if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+ else if(c==='"')q=true;else if(c===","){row.push(f);f=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);f="";if(row.some(x=>x.trim()))rows.push(row);row=[]}else f+=c}
+ row.push(f);if(row.some(x=>x.trim()))rows.push(row);return rows}
+function filasAObjetos(rows){const h=rows[0].map(x=>String(x).trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g,"_"));
+ return rows.slice(1).map(r=>Object.fromEntries(h.map((k,i)=>[k,String(r[i]??"").trim()])))}
+function normalizarFila(o,i){const sc=(o.scorecard||"").toLowerCase();const seg=o.segmento||"Inbound";
+ const tipo=sc.includes("customer")||sc.includes("aten")?"atencion":sc.includes("collect")||sc.includes("cobr")?"cobranza":(seg==="Inbound"?"atencion":"cobranza");
+ return {id:o.id||("chat-"+(i+1)),fecha:o.fecha||hoy(),hora:o.hora||"12:00",asesor:o.asesor||"—",canal:o.canal||"WhatsApp · asesor",segmento:seg,tipo,trans:o.conversacion||o.transcripcion||"",nota:o.nota_crm||o.nota||""}}
+async function leerArchivo(file){
+ if(/\.csv$/i.test(file.name))return filasAObjetos(parseCSV(await file.text()));
+ if(!window.XLSX){await new Promise((ok,ko)=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)})}
+ const wb=XLSX.read(await file.arrayBuffer());const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:false});return filasAObjetos(rows)}
+function previsualizar(items,origen){lote=items.filter(x=>x.trans.length>=40);const el=$("#lote-prev");el.classList.remove("hidden");$("#lote-res").classList.add("hidden");
+ const porTipo=t=>lote.filter(x=>x.tipo===t).length;
+ el.innerHTML=`<h3 style="font-size:17px;margin-bottom:6px">${esc(origen)} · ${lote.length} conversaciones listas</h3>
+ <p class="muted" style="margin:0 0 10px">${porTipo("cobranza")} de Collections · ${porTipo("atencion")} de Customer Care · ${new Set(lote.map(x=>x.asesor)).size} asesores. Se anonimizan antes de enviarse a Claude.</p>
+ <table><tr><th>ID</th><th>Fecha</th><th>Asesor</th><th>Canal</th><th>Scorecard</th><th>Inicio de la conversación</th></tr>${lote.slice(0,8).map(x=>`<tr><td>${esc(x.id)}</td><td>${esc(x.fecha)}</td><td>${esc(x.asesor)}</td><td class="mini">${esc(x.canal)}</td><td>${x.tipo==="cobranza"?"Collections":"Customer Care"}</td><td class="mini">${esc(anonimizar([x.trans.slice(0,90)],"").textos[0])}…</td></tr>`).join("")}</table>${lote.length>8?`<p class="note">…y ${lote.length-8} más.</p>`:""}
+ <div style="display:flex;gap:10px;align-items:center;margin-top:12px"><button class="btn p" id="lote-run" ${sample?"":"disabled"}>Calificar las ${lote.length} con Claude</button><span id="lote-prog" class="muted"></span></div>`;
+ $("#lote-run").onclick=correrLote}
+$("#lote-file").onchange=async e=>{const f=e.target.files[0];if(!f)return;$("#lote-estado").textContent="Leyendo archivo…";
+ try{const objs=await leerArchivo(f);previsualizar(objs.map(normalizarFila),f.name);$("#lote-estado").textContent=""}catch(err){$("#lote-estado").textContent="No se pudo leer el archivo. Revisa que tenga las columnas de la plantilla."}e.target.value=""};
+$("#lote-demo").onclick=()=>{const B=(window.BANCO||[]).filter(x=>x.canal.startsWith("WhatsApp"));previsualizar(B.map((x,i)=>({id:"OCX-"+(4810+i),fecha:x.fecha,hora:x.hora,asesor:x.asesor,canal:x.canal,segmento:x.segmento,tipo:x.tipo,trans:x.trans,nota:x.nota})),"Semana ficticia exportada de plataforma de chat")};
+$("#lote-plantilla").onclick=async()=>{const csv=COLS_LOTE.join(",")+"\n"+'CHT-1001,2026-11-17,10:05,Andrea Ruiz,WhatsApp · asesor,En riesgo,Collections,"Asesor: Buen día, le escribe…\nDriver: …","En riesgo. Promesa 40/60…"';
+ if(downloads){try{await downloads.save({filename:"plantilla_lote_open_cx.csv",data:"\ufeff"+csv});return}catch(e){}}
+ try{await navigator.clipboard.writeText(csv);toast("Plantilla copiada")}catch(e){toast("No se pudo copiar")}};
+let loteRes=[];
+async function correrLote(){
+ const b=$("#lote-run");b.disabled=true;loteRes=[];let hechos=0;const total=lote.length;const cola=[...lote];
+ const prog=()=>{$("#lote-prog").innerHTML=`<span class="spin"></span>Calificando ${hechos} de ${total}…`};prog();
+ async function worker(){while(cola.length){const x=cola.shift();
+  try{const an=anonimizar([x.trans,x.nota],"");const meta={...x,trans:an.textos[0],nota:an.textos[1],celula:celulaDe(x.asesor)};
+   const ia=await llamarClaude(x.tipo,meta);const p=puntaje(x.tipo,ia.niveles,ia.criticos);const al=alertaDe(p.final,ia.criticos,ia.datos);
+   const r={x,meta,ia,score:p.final,alertas:al};loteRes.push(r);
+   const doc={creado:new Date().toISOString(),fecha:x.fecha,hora:x.hora,tipo:x.tipo,asesor:x.asesor,celula:celulaDe(x.asesor),canal:x.canal,segmento:x.segmento,niveles:ia.niveles,niveles_ia:ia.niveles,criticos:ia.criticos,criticos_ia:ia.criticos,score:p.final,score_ia:p.final,score_base:p.base,ajustes:0,ajustes_suben:0,ajustes_bajan:0,alertas:al,evaluador:"Claude · lote",estado:al.length?"Alerta: revisar":"Auto · sin alerta",criterio_foco:(ia.coaching||{}).criterio_a_trabajar||"",resumen:ia.resumen,origen:"Lote de chats",id_externo:x.id,anonimizado:true,ficticio:true};
+   if(db){try{const ref=await db.collection("evaluaciones").add(doc);r.docId=ref.id}catch(e){}}else{memoria.evaluaciones.unshift(doc)}
+  }catch(e){loteRes.push({x,error:e.code==="rate_limited"?"Límite de solicitudes":"No se pudo calificar"})}
+  hechos++;prog();pintarLote()}}
+ await Promise.all([worker(),worker()]);
+ $("#lote-prog").textContent=`Listo: ${total} calificadas.`;if(!db)render();pintarResumenLote();
+}
+function pintarLote(){const el=$("#lote-res");el.classList.remove("hidden");
+ const ok=loteRes.filter(r=>!r.error);const al=ok.filter(r=>r.alertas.length);
+ const prom=ok.length?Math.round(ok.reduce((s,r)=>s+r.score,0)/ok.length):0;
+ el.innerHTML=`<div class="kpis" style="margin-bottom:12px">
+  <div class="kpi"><div class="n">${ok.length}</div><div class="l">Calificadas por Claude</div><div class="h">de ${lote.length} del lote</div></div>
+  <div class="kpi"><div class="n" style="color:#B3123A">${al.length}</div><div class="l">Alertas para supervisor</div><div class="h">solo estas se revisan</div></div>
+  <div class="kpi"><div class="n">${ok.length-al.length}</div><div class="l">Sin alerta</div><div class="h">quedan registradas, sin revisión</div></div>
+  <div class="kpi"><div class="n">${ok.length?prom:"—"}</div><div class="l">Score promedio</div><div class="h">del lote</div></div>
+  <div class="kpi"><div class="n">${ok.length?Math.round(100*al.length/ok.length)+"%":"—"}</div><div class="l">Carga para supervisores</div><div class="h">vs. revisar todo</div></div></div>
+ <h3 style="font-size:17px;margin-bottom:6px">Bandeja del supervisor · primero las alertas</h3>
+ <table><tr><th>ID</th><th>Asesor</th><th>Scorecard</th><th>Score</th><th>Alertas</th><th>Resumen</th><th></th></tr>${[...loteRes].sort((a,b)=>(b.alertas?.length||0)-(a.alertas?.length||0)).map((r,i)=>r.error?`<tr><td>${esc(r.x.id)}</td><td>${esc(r.x.asesor)}</td><td colspan="5" class="muted">${esc(r.error)}</td></tr>`:`<tr><td>${esc(r.x.id)}</td><td>${esc(r.x.asesor)}</td><td>${r.x.tipo==="cobranza"?"Collections":"Customer Care"}</td><td><b style="color:${colorScore(r.score)}">${r.score}</b></td><td>${r.alertas.map(a=>`<span class="pill er" style="margin:1px">${esc(a)}</span>`).join("")||'<span class="pill ok">—</span>'}</td><td class="mini">${esc(r.ia.resumen)}</td><td>${r.alertas.length?`<button class="btn s mini" data-revisar="${loteRes.indexOf(r)}">Revisar</button>`:""}</td></tr>`).join("")}</table>`;
+ el.querySelectorAll("[data-revisar]").forEach(b=>b.onclick=()=>{const r=loteRes[+b.dataset.revisar];
+  $("#tipo").value=r.x.tipo;$("#asesor").value=r.x.asesor;$("#canal").value=r.x.canal;$("#segmento").value=r.x.segmento;$("#fecha").value=r.x.fecha;$("#hora").value=r.x.hora;$("#trans").value=r.meta.trans;$("#nota").value=r.meta.nota;anonOk=true;pintarCanal();bancoId=null;
+  actual={meta:{...r.meta,tipo:r.x.tipo,banco:null},ia:r.ia,niveles:{...r.ia.niveles},criticos:[...r.ia.criticos],comentario:"",evaluador:evaluadorAsignado(r.x.asesor),justif:"",loteDocId:r.docId||null};
+  location.hash="evaluar";renderResultado();window.scrollTo(0,0)})}
+
+// ===================== RESUMEN DEL LOTE =====================
+const STOPW=new Set("de la el los las y o a en por con para que se su sus del al un una no es lo le ya pero muy mas más sin hoy semana driver asesor cliente pago pagar paga pagó demofin sí si porque como ni le les mi me te tu fue esta está este eso esa".split(" "));
+function nube(textos){const f={};textos.join(" ").toLowerCase().replace(/\[[^\]]*\]/g," ").replace(/[^a-záéíóúñü\s]/g," ").split(/\s+/).forEach(w=>{if(w.length>3&&!STOPW.has(w))f[w]=(f[w]||0)+1});
+ const top=Object.entries(f).sort((a,b)=>b[1]-a[1]).slice(0,28);if(!top.length)return '<p class="muted">Sin datos.</p>';const mx=top[0][1];const cols=["#0F766E","#0891B2","#0B2A33","#B45309","#2563EB","#115E59"];
+ return top.sort(()=>Math.random()-.5).map(([w,n],i)=>`<span title="${n} menciones" style="display:inline-block;margin:4px 10px;font-family:Manrope,Inter,sans-serif;font-weight:600;line-height:1.1;font-size:${14+Math.round(26*n/mx)}px;color:${cols[i%cols.length]}">${esc(w)}</span>`).join("")}
+function barras(pares,max,color){return `<table>${pares.map(([k,v,t])=>`<tr><td style="width:190px"><b style="color:var(--ind)">${esc(k)}</b></td><td><div class="bar"><span style="width:${max?100*v/max:0}%;background:${color}"></span></div></td><td style="width:90px;text-align:right"><b>${t??v}</b></td></tr>`).join("")}</table>`}
+let resumenIA="";
+function pintarResumenLote(){
+ const ok=loteRes.filter(r=>!r.error);if(!ok.length)return;const el=$("#lote-sum");el.classList.remove("hidden");
+ // cumplimiento por criterio (Collections y Customer Care)
+ const bloques=["cobranza","atencion"].map(t=>{const L=ok.filter(r=>r.x.tipo===t);if(!L.length)return "";
+  const pares=SC[t].criterios.map(c=>{const n=L.filter(r=>r.ia.niveles[c.id]==="cumple").length;return [c.nombre,Math.round(100*n/L.length),Math.round(100*n/L.length)+"%"]}).sort((a,b)=>a[1]-b[1]);
+  return `<div class="card"><h3 style="font-size:16px;margin-bottom:6px">${SC[t].nombre} · % que cumple cada criterio <span class="muted">(${L.length})</span></h3>${barras(pares,100,"#0F766E")}</div>`}).join("");
+ // críticos
+ const cc={};ok.forEach(r=>r.ia.criticos.forEach(id=>{cc[id]=(cc[id]||0)+1}));
+ const txtC=id=>[...SC.cobranza.criticos,...SC.atencion.criticos].find(c=>c.id===id)?.txt||id;
+ const crit=Object.entries(cc).sort((a,b)=>b[1]-a[1]).map(([id,n])=>[id+" · "+txtC(id).slice(0,38),n]);
+ // foco por asesor
+ const porA={};ok.forEach(r=>{(porA[r.x.asesor]=porA[r.x.asesor]||[]).push(r)});
+ const focos=Object.entries(porA).map(([a,arr])=>{const f={};arr.forEach(r=>{const k=(r.ia.coaching||{}).criterio_a_trabajar;if(k)f[k]=(f[k]||0)+1});const top=Object.entries(f).sort((x,y)=>y[1]-x[1])[0];
+  const nom=top?([...SC.cobranza.criterios,...SC.atencion.criterios].find(c=>c.id===top[0])||{}).nombre:"—";const prom=Math.round(arr.reduce((s,r)=>s+r.score,0)/arr.length);const fort=(arr.find(r=>(r.ia.coaching||{}).fortaleza)?.ia.coaching.fortaleza)||"";
+  return {a,n:arr.length,prom,nom,fort,alert:arr.filter(r=>r.alertas.length).length}}).sort((x,y)=>x.prom-y.prom);
+ el.innerHTML=`<div class="card" style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h3 style="font-size:18px">Resumen del lote · la semana en una pantalla</h3><p class="muted" style="margin:4px 0 0">Para la junta semanal: qué falla más, de qué hablan los drivers y qué trabajar con cada asesor.</p></div>
+  <button class="btn p" id="lote-ia" ${sample?"":"disabled"}>✨ Resumen en texto con Claude</button></div><div id="lote-ia-txt" style="margin-top:12px">${resumenIA}</div></div>
+  <div class="grid2" style="grid-template-columns:1fr 1fr">${bloques}</div>
+  <div class="grid2 sec" style="grid-template-columns:1fr 1fr">
+   <div class="card"><h3 style="font-size:16px;margin-bottom:6px">Errores críticos del lote</h3>${crit.length?barras(crit,Math.max(...crit.map(c=>c[1])),"#B3123A"):'<p class="muted">Ninguno 🎉</p>'}</div>
+   <div class="card"><h3 style="font-size:16px;margin-bottom:6px">Nube de palabras · motivos del driver</h3><div style="text-align:center;padding:6px 0">${nube(ok.map(r=>(r.ia.datos||{}).motivo||""))}</div><p class="note">Sale del motivo que Claude extrae de cada chat, ya anonimizado.</p></div>
+  </div>
+  <div class="card sec"><h3 style="font-size:16px;margin-bottom:6px">Retro en una línea por asesor</h3><table><tr><th>Asesor</th><th>Chats</th><th>Promedio</th><th>Alertas</th><th>Fortaleza</th><th>Trabajar esta semana</th></tr>${focos.map(f=>`<tr><td><b style="color:var(--ind)">${esc(f.a)}</b></td><td>${f.n}</td><td><b style="color:${colorScore(f.prom)}">${f.prom}</b></td><td>${f.alert}</td><td class="mini">${esc(f.fort)}</td><td><span class="pill v">${esc(f.nom)}</span></td></tr>`).join("")}</table></div>`;
+ $("#lote-ia").onclick=resumenConClaude;
+}
+async function resumenConClaude(){
+ const ok=loteRes.filter(r=>!r.error);const b=$("#lote-ia");b.disabled=true;$("#lote-ia-txt").innerHTML='<span class="spin"></span><span class="muted">Claude está leyendo el lote…</span>';
+ const datos=ok.map(r=>({asesor:r.x.asesor,scorecard:SC[r.x.tipo].nombre,score:r.score,niveles:r.ia.niveles,criticos:r.ia.criticos,motivo:(r.ia.datos||{}).motivo||"",resumen:r.ia.resumen}));
+ const prompt=`Eres el líder de QA de Customer Care / Collections de DemoFin. Te paso los resultados ya calificados de un lote semanal de chats (datos anonimizados y ficticios). Escribe un resumen para la junta semanal de supervisores, en español de México, claro y sin tecnicismos.
+Formato exacto, en texto plano, con estas 5 secciones y máximo 2 líneas cada una:
+1. LO QUE PASÓ: una frase con el panorama del lote.
+2. LO QUE MÁS FALLA: el criterio o error crítico más frecuente y por qué importa para el cobro.
+3. ¿PERSONA O PROCESO?: si el mismo criterio falla en 30% o más, dilo como problema de proceso o guion; si no, de personas.
+4. VOZ DEL DRIVER: los motivos que más se repiten.
+5. ACCIÓN DE LA SEMANA: una sola acción concreta para el coaching o el playbook.
+No inventes datos que no estén en el lote.
+
+LOTE (JSON):
+${JSON.stringify(datos)}`;
+ try{const t=await sample(prompt,{modelTier:"default"});const txt=(t.text||"").trim();
+  resumenIA=`<div class="box v" style="white-space:pre-wrap;font-size:14.5px;line-height:1.55;color:var(--ind)">${esc(txt)}</div><div style="margin-top:8px"><button class="btn g mini" id="copiar-res">Copiar para WhatsApp o correo</button></div>`;
+  $("#lote-ia-txt").innerHTML=resumenIA;$("#copiar-res").onclick=async()=>{try{await navigator.clipboard.writeText(txt);toast("Resumen copiado")}catch(e){toast("No se pudo copiar")}}}
+ catch(e){$("#lote-ia-txt").innerHTML='<p class="muted">No se pudo generar el resumen.</p>'}
+ b.disabled=false;
+}
+
+// ===================== TABLERO =====================
+$("#f-tipo").onchange=render;$("#f-celula").onchange=render;
+// ---------- Periodo ----------
+const MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const pd=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const hoyLocal=()=>ymd(new Date());
+const PER={p:"mes",ref:hoyLocal()};
+function rangoDe(p,ref){const d=pd(ref);let a,b;
+ if(p==="dia"){a=b=d}
+ else if(p==="semana"){const w=(d.getDay()+6)%7;a=new Date(d);a.setDate(d.getDate()-w);b=new Date(a);b.setDate(a.getDate()+6)}
+ else if(p==="mes"){a=new Date(d.getFullYear(),d.getMonth(),1);b=new Date(d.getFullYear(),d.getMonth()+1,0)}
+ else if(p==="trimestre"){const q=Math.floor(d.getMonth()/3)*3;a=new Date(d.getFullYear(),q,1);b=new Date(d.getFullYear(),q+3,0)}
+ else if(p==="anio"){a=new Date(d.getFullYear(),0,1);b=new Date(d.getFullYear(),11,31)}
+ else if(p==="rango"){const x=$("#per-desde").value||ref,y=$("#per-hasta").value||ref;return x<=y?[x,y]:[y,x]}
+ else{const fs=todasEval().map(e=>e.fecha).filter(Boolean).sort();return fs.length?[fs[0],fs[fs.length-1]]:[ref,ref]}
+ return [ymd(a),ymd(b)]}
+function moverRef(dir){const d=pd(PER.ref);const p=PER.p;
+ if(p==="dia")d.setDate(d.getDate()+dir);else if(p==="semana")d.setDate(d.getDate()+7*dir);else if(p==="mes")d.setMonth(d.getMonth()+dir,1);else if(p==="trimestre")d.setMonth(d.getMonth()+3*dir,1);else if(p==="anio")d.setFullYear(d.getFullYear()+dir);
+ PER.ref=ymd(d)}
+const diasEntre=(a,b)=>Math.round((pd(b)-pd(a))/864e5)+1;
+function rangoPrev(){const [a,b]=rangoDe(PER.p,PER.ref);if(PER.p==="todo")return null;
+ if(PER.p==="rango"){const n=diasEntre(a,b);const e=pd(a);e.setDate(e.getDate()-1);const s0=new Date(e);s0.setDate(e.getDate()-n+1);return [ymd(s0),ymd(e)]}
+ const d=pd(PER.ref);const p=PER.p;if(p==="dia")d.setDate(d.getDate()-1);else if(p==="semana")d.setDate(d.getDate()-7);else if(p==="mes")d.setMonth(d.getMonth()-1,1);else if(p==="trimestre")d.setMonth(d.getMonth()-3,1);else d.setFullYear(d.getFullYear()-1);
+ return rangoDe(p,ymd(d))}
+const fCorta=s=>{const d=pd(s);return `${d.getDate()} ${MES[d.getMonth()]}`};
+function etiquetaPer(){const [a,b]=rangoDe(PER.p,PER.ref);const d=pd(a);
+ if(PER.p==="dia")return d.toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ if(PER.p==="semana")return `Semana del ${fCorta(a)} al ${fCorta(b)} ${pd(b).getFullYear()}`;
+ if(PER.p==="mes")return d.toLocaleDateString("es-MX",{month:"long",year:"numeric"}).replace(/^./,c=>c.toUpperCase());
+ if(PER.p==="trimestre")return `Q${Math.floor(d.getMonth()/3)+1} ${d.getFullYear()} · ${MES[d.getMonth()]}–${MES[pd(b).getMonth()]}`;
+ if(PER.p==="anio")return `Año ${d.getFullYear()}`;
+ if(PER.p==="todo")return `Todo el historial · ${fCorta(a)} ${pd(a).getFullYear()} a ${fCorta(b)} ${pd(b).getFullYear()}`;
+ return `Del ${fCorta(a)} ${pd(a).getFullYear()} al ${fCorta(b)} ${pd(b).getFullYear()}`}
+const nombrePer={dia:"el día",semana:"la semana",mes:"el mes",trimestre:"el trimestre",anio:"el año",rango:"el periodo"};
+function pintarPer(){document.querySelectorAll("#per button").forEach(b=>b.className=b.dataset.p===PER.p?"on":"");
+ $("#per-rango").classList.toggle("hidden",PER.p!=="rango");$("#per-nav").style.display=PER.p==="rango"?"none":"inline-flex";
+ $("#per-prev").disabled=$("#per-next").disabled=PER.p==="todo";$("#per-hoy").disabled=PER.p==="todo";
+ $("#per-label").textContent=etiquetaPer();const r=rangoPrev();
+ $("#per-comp").textContent=r?`Comparado con ${PER.p==="rango"?"los "+diasEntre(...r)+" días previos":nombrePer[PER.p]+" anterior"} (${fCorta(r[0])} – ${fCorta(r[1])})`:""}
+document.querySelectorAll("#per button").forEach(b=>b.onclick=()=>{PER.p=b.dataset.p;
+ if(PER.p==="rango"&&!$("#per-desde").value){const [a,c]=rangoDe("mes",PER.ref);$("#per-desde").value=a;$("#per-hasta").value=c}
+ pintarPer();render()});
+$("#per-prev").onclick=()=>{moverRef(-1);pintarPer();render()};
+$("#per-next").onclick=()=>{moverRef(1);pintarPer();render()};
+$("#per-hoy").onclick=()=>{PER.ref=hoyLocal();pintarPer();render()};
+$("#per-desde").onchange=$("#per-hasta").onchange=()=>{pintarPer();render()};
+pintarPer();
+const enRango=(e,r)=>r&&e.fecha>=r[0]&&e.fecha<=r[1];
+function filtroBase(){const t=$("#f-tipo").value,c=$("#f-celula").value;return e=>(t==="todos"||e.tipo===t)&&(c==="todas"||e.celula===c)}
+function filtradas(){const r=rangoDe(PER.p,PER.ref),f=filtroBase();return todasEval().filter(e=>f(e)&&enRango(e,r))}
+function filtradasPrev(){const r=rangoPrev(),f=filtroBase();return r?todasEval().filter(e=>f(e)&&enRango(e,r)):null}
+function delta(act,prev,inv,suf,neutro){if(prev==null||act==null||isNaN(prev)||isNaN(act))return "";const d=Math.round((act-prev)*10)/10;if(!d)return '<span class="mini muted"> = igual que antes</span>';
+ const bueno=inv?d<0:d>0;return ` <span class="mini" style="font-weight:600;color:${neutro?"#64787C":bueno?"#0F7A4B":"#B3123A"}">${d>0?"▲ +":"▼ "}${d}${suf||""} vs anterior</span>`}
+function tendencia(L){const [a,b]=rangoDe(PER.p,PER.ref);const n=diasEntre(a,b);const g=n<=31?"dia":n<=186?"semana":"mes";
+ const key=e=>{const d=pd(e);if(g==="dia")return e;if(g==="semana"){const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return ymd(d)}return e.slice(0,7)};
+ const buckets=[];const d=pd(a);const end=pd(b);
+ if(g==="dia"){while(d<=end){buckets.push(ymd(d));d.setDate(d.getDate()+1)}}
+ else if(g==="semana"){d.setDate(d.getDate()-((d.getDay()+6)%7));while(d<=end){buckets.push(ymd(d));d.setDate(d.getDate()+7)}}
+ else{d.setDate(1);while(d<=end){buckets.push(ymd(d).slice(0,7));d.setMonth(d.getMonth()+1)}}
+ if(buckets.length>120)buckets.splice(0,buckets.length-120);
+ const agg={};L.forEach(e=>{const k=key(e.fecha);(agg[k]=agg[k]||[]).push(e)});
+ if(!L.length)return '<p class="empty" style="padding:20px">Sin evaluaciones en este periodo. Usa ◀ ▶ o elige otro periodo.</p>';
+ const W=1000,H=230,pl=40,pr=16,pt=16,pb=40;const bw=(W-pl-pr)/buckets.length;const maxN=Math.max(1,...buckets.map(k=>(agg[k]||[]).length));
+ const X=i=>pl+bw*i+bw/2,Y=v=>pt+(H-pt-pb)*(1-v/100);
+ let bars="",pts=[],dots="",labs="";const step=Math.ceil(buckets.length/12);
+ buckets.forEach((k,i)=>{const arr=agg[k]||[];const h=(H-pt-pb)*arr.length/maxN*0.55;
+  if(arr.length){bars+=`<rect x="${X(i)-Math.min(28,bw*0.35)}" y="${H-pb-h}" width="${Math.min(56,bw*0.7)}" height="${h}" rx="4" fill="#D3E8E5"><title>${arr.length} evaluaciones</title></rect>`;
+   const av=Math.round(arr.reduce((s,e)=>s+(e.score||0),0)/arr.length);pts.push([X(i),Y(av),av,arr.filter(e=>(e.criticos||[]).length).length]);}
+  if(i%step===0){const t=g==="dia"?fCorta(k):g==="semana"?"Sem "+fCorta(k):MES[+k.slice(5,7)-1]+" "+k.slice(2,4);labs+=`<text x="${X(i)}" y="${H-14}" text-anchor="middle" font-size="12" fill="#64787C">${t}</text>`}});
+ const grid=[0,50,70,85,100].map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v===85?"#8CCFC5":"#E8F4F2"}" ${v===85?'stroke-dasharray="5 5"':""}/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#64787C">${v}</text>`).join("");
+ const line=pts.length>1?`<polyline points="${pts.map(p=>p[0]+","+p[1]).join(" ")}" fill="none" stroke="#0F766E" stroke-width="3" stroke-linejoin="round"/>`:"";
+ dots=pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#0F766E"><title>Score ${p[2]}</title></circle>${p[3]?`<circle cx="${p[0]}" cy="${H-pb+6}" r="4" fill="#B3123A"><title>${p[3]} con error crítico</title></circle>`:""}`).join("");
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">${grid}${bars}${line}${dots}${labs}<text x="${W-pr}" y="${Y(85)-6}" text-anchor="end" font-size="11" fill="#0F766E">meta 85</text></svg><p class="note" style="margin-top:4px">Agrupado por ${g==="dia"?"día":g==="semana"?"semana":"mes"}. Pasa el cursor sobre un punto para ver el detalle.</p>`}
+function render(){
+ const L=filtradas();const n=L.length;
+ const avg=n?Math.round(L.reduce((s,e)=>s+(e.score||0),0)/n):0;
+ const conCrit=L.filter(e=>(e.criticos||[]).length).length;
+ const alert=L.filter(e=>(e.alertas||[]).length).length;
+ const totCrit=L.reduce((s,e)=>s+Object.keys(e.niveles||{}).length,0);const totAj=L.reduce((s,e)=>s+(e.ajustes||0),0);
+ const conc=totCrit?Math.round(100*(1-totAj/totCrit)):0;
+ const P=filtradasPrev();const pn=P?P.length:null;
+ const pAvg=P&&pn?P.reduce((s,e)=>s+(e.score||0),0)/pn:null;const pCrit=P&&pn?100*P.filter(e=>(e.criticos||[]).length).length/pn:null;const pAl=P?P.filter(e=>(e.alertas||[]).length).length:null;
+ $("#kpis").innerHTML=[
+  [n,"Evaluaciones",`${L.filter(e=>(e.canal||"").startsWith("WhatsApp")).length} chats · ${L.filter(e=>(e.canal||"").startsWith("Llamada")).length} llamadas por muestra`,pn?delta(n,pn,false,"",true):(P?'<span class="mini muted">Sin datos en el periodo anterior</span>':"")],
+  [n?avg:"—","Score promedio","meta ≥ 85",n&&pAvg!=null?delta(avg,Math.round(pAvg)):""],
+  [n?Math.round(100*conCrit/n)+"%":"—","Con error crítico","cada uno deja sin bono la semana",n&&pCrit!=null?delta(Math.round(100*conCrit/n),Math.round(pCrit),true," pts"):""],
+  [alert,"Alertas para supervisor","crítico, < 70 o driver molesto",pn?delta(alert,pAl,true):""],
+  [n?conc+"%":"—","Concordancia IA–supervisor","criterios que el supervisor no cambió",""]
+ ].map(k=>`<div class="kpi"><div class="n">${k[0]}</div><div class="l">${k[1]}</div><div class="h">${k[2]}</div>${k[3]?`<div style="margin-top:4px">${k[3]}</div>`:""}</div>`).join("");
+ $("#tendencia").innerHTML=tendencia(L);
+ // por criterio
+ const tipo=$("#f-tipo").value==="todos"?"cobranza":$("#f-tipo").value;
+ const Lt=L.filter(e=>e.tipo===tipo);
+ $("#por-criterio").innerHTML=Lt.length?`<p class="muted" style="margin:0 0 6px">${SC[tipo].nombre} · ${Lt.length} evaluaciones</p><table>${SC[tipo].criterios.map(c=>{const k={cumple:0,parcial:0,no_cumple:0};Lt.forEach(e=>{const v=(e.niveles||{})[c.id];if(v in k)k[v]++});const t=Lt.length;
+  return `<tr><td style="width:170px"><b style="color:var(--ind)">${c.nombre}</b> <span class="muted">· ${c.peso}</span></td><td><div class="bar"><span style="width:${100*k.cumple/t}%;background:#0F766E"></span><span style="width:${100*k.parcial/t}%;background:#9FD8D0"></span><span style="width:${100*k.no_cumple/t}%;background:#B3123A"></span></div></td><td style="width:60px;text-align:right"><b>${Math.round(100*k.cumple/t)}%</b></td></tr>`}).join("")}</table>`:`<p class="empty">Sin evaluaciones de ${SC[tipo].nombre} con estos filtros.</p>`;
+ // regla 30% célula
+ const flags=[];["Célula Norte","Célula Sur"].forEach(cel=>{const Lc=Lt.filter(e=>e.celula===cel);if(Lc.length<3)return;SC[tipo].criterios.forEach(c=>{const f=Lc.filter(e=>(e.niveles||{})[c.id]==="no_cumple").length/Lc.length;if(f>=.3)flags.push(`<div class="flag"><b>⚑</b><span><b>${cel}:</b> ${Math.round(f*100)}% no cumple <b>${c.nombre}</b>. Va a capacitación y guion de la célula, no a coaching individual.</span></div>`)})});
+ $("#flags-celula").innerHTML=flags.join("");
+ // por asesor
+ const por={};L.forEach(e=>{(por[e.asesor]=por[e.asesor]||[]).push(e)});
+ const filas=Object.entries(por).map(([as,arr])=>{const prom=Math.round(arr.reduce((s,e)=>s+(e.score||0),0)/arr.length);const cr=arr.filter(e=>(e.criticos||[]).length).length;
+  const t=arr[0].tipo;const pen={};arr.forEach(e=>SC[e.tipo].criterios.forEach(c=>{const v=(e.niveles||{})[c.id];if(v&&v!=="cumple")pen[c.nombre]=(pen[c.nombre]||0)+c.peso*(1-NIV[v])}));
+  const foco=Object.entries(pen).sort((a,b)=>b[1]-a[1])[0];
+  const avgT=t=>{const x=arr.filter(e=>e.tipo===t);return x.length?Math.round(x.reduce((s,e)=>s+(e.score||0),0)/x.length):null};
+  return {as,cel:celulaDe(as),n:arr.length,prom,cr,foco:foco?foco[0]:"—",cob:avgT("cobranza"),ate:avgT("atencion")}}).sort((a,b)=>a.prom-b.prom);
+ $("#por-asesor").innerHTML=filas.length?`<table><tr><th>Asesor</th><th>Evals</th><th>Collections</th><th>Customer Care</th><th>Promedio</th><th>Críticos</th><th>Foco de coaching</th><th>Bono</th></tr>${filas.map(f=>`<tr><td><b style="color:var(--ind)">${esc(f.as)}</b><br><span class="muted mini">${esc(f.cel)}</span></td><td>${f.n}</td><td>${f.cob??"—"}</td><td>${f.ate??"—"}</td><td><b style="color:${colorScore(f.prom)}">${f.prom}</b></td><td>${f.cr}</td><td>${esc(f.foco)}</td><td>${f.cr?'<span class="pill er">En riesgo</span>':'<span class="pill ok">OK</span>'}</td></tr>`).join("")}</table>`:`<p class="empty">Aún no hay evaluaciones.</p>`;
+ // calificación justa
+ $("#asignacion").innerHTML=SUPERVISORES.filter(x=>x.c!=="QA").map(x=>`<b>${esc(x.n)}</b> (${esc(x.c)}) evalúa a ${ASESORES.filter(a=>a.c!==x.c&&a.c!=="Bot").map(a=>esc(a.n)).join(", ")}`).join(" · ")+" · el bot lo revisa QA";
+ const rP=rangoDe(PER.p,PER.ref);const porEv={};todasEval().filter(e=>enRango(e,rP)).forEach(e=>{const k=e.evaluador||"Sin registro";(porEv[k]=porEv[k]||[]).push(e)});
+ const filasJ=Object.entries(porEv).map(([ev,arr])=>{const su=arr.reduce((s,e)=>s+(e.ajustes_suben||0),0),ba=arr.reduce((s,e)=>s+(e.ajustes_bajan||0),0);const conIA=arr.filter(e=>typeof e.score_ia==="number");const dif=conIA.length?Math.round(10*conIA.reduce((s,e)=>s+(e.score-e.score_ia),0)/conIA.length)/10:0;
+  const pend=arr.filter(e=>e.estado==="VoBo QA pendiente").length;const idx=su+ba?Math.round(100*su/(su+ba)):null;const propia=arr.filter(e=>supCelula(ev)&&supCelula(ev)===e.celula).length;
+  return {ev,n:arr.length,su,ba,dif,pend,idx,propia,flag:(idx!==null&&idx>=70&&su>=3)||dif>5||propia>0}});
+ $("#justa").innerHTML=filasJ.length?`<table><tr><th>Evaluador</th><th>Evals</th><th>Ajustes que suben</th><th>Ajustes que bajan</th><th>Índice de indulgencia</th><th>Dif. promedio vs IA</th><th>VoBo QA pendiente</th><th>Señal</th></tr>${filasJ.map(f=>`<tr><td><b style="color:var(--ind)">${esc(f.ev)}</b><br><span class="muted mini">${esc(supCelula(f.ev))}</span></td><td>${f.n}</td><td>${f.su}</td><td>${f.ba}</td><td>${f.idx===null?"—":f.idx+"%"}</td><td>${f.dif>0?"+":""}${f.dif}</td><td>${f.pend}</td><td>${f.flag?`<span class="pill er">Revisar en calibración</span>`:'<span class="pill ok">OK</span>'}${f.propia?`<br><span class="mini" style="color:var(--er)">${f.propia} de su propia célula</span>`:""}</td></tr>`).join("")}</table><p class="note">Índice de indulgencia = ajustes que suben ÷ todos los ajustes del evaluador frente a la IA. Señal si es 70% o más con 3 ajustes o más, o si sube en promedio más de 5 puntos sobre la IA.</p>`:`<p class="empty">Sin evaluaciones.</p>`;
+ // sesgos por evaluador
+ pintarSesgo(L);
+ // recientes
+ $("#recientes").innerHTML=L.length?`<table><tr><th>Fecha</th><th>Asesor</th><th>Evaluador</th><th>Canal</th><th>Score IA → final</th><th>Alertas</th><th>Estado</th><th>Resumen</th></tr>${L.slice(0,25).map(e=>`<tr><td>${esc(e.fecha)}</td><td>${esc(e.asesor)}<br><span class="mini muted">${e.tipo==="cobranza"?"Collections":"Customer Care"} · ${esc(e.segmento)}</span></td><td class="mini">${esc(e.evaluador||"—")}</td><td class="mini">${esc(e.canal||"")}</td><td>${typeof e.score_ia==="number"&&e.score_ia!==e.score?`<span class="muted">${e.score_ia} →</span> `:""}<b style="color:${colorScore(e.score)}">${e.score}</b></td><td>${(e.alertas||[]).map(a=>`<span class="pill er" style="margin:1px">${esc(a)}</span>`).join("")||'<span class="pill ok">—</span>'}</td><td class="mini">${e.estado==="En disputa"?'<span class="pill wa">En disputa</span>':e.estado==="VoBo QA pendiente"||e.estado==="Alerta: revisar"?`<span class="pill er">${esc(e.estado)}</span>`:e.estado==="Auto · sin alerta"?'<span class="pill v">Auto · sin alerta</span>':'<span class="pill ok">Firme</span>'}${e._id&&e.estado!=="En disputa"?`<br><button class="btn g mini" style="padding:3px 8px;margin-top:4px" data-disputa="${e._id}">Disputar</button>`:""}</td><td class="mini">${esc(e.resumen||"")}${e.justificacion?`<br><i>Justificación: ${esc(e.justificacion)}</i>`:""}</td></tr>`).join("")}</table>`:`<p class="empty">Las evaluaciones guardadas aparecen aquí.</p>`;
+}
+document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-disputa]");if(!b||!db)return;b.disabled=true;try{await db.collection("evaluaciones").doc(b.dataset.disputa).update({estado:"En disputa",disputa:{fecha:new Date().toISOString(),por:"asesor"}});toast("Disputa registrada: QA la revisa en 48 h")}catch(e){toast("No se pudo registrar la disputa");b.disabled=false}});
+$("#csv").onclick=async()=>{
+ const L=filtradas();if(!L.length){toast("No hay evaluaciones para exportar");return}
+ const cols=["fecha","hora","asesor","celula","evaluador","tipo","canal","segmento","score_ia","score","estado","score_base","criticos","alertas","ajustes","criterio_foco","compromiso","resumen","comentario"];
+ const crit=[...new Set(L.flatMap(e=>Object.keys(e.niveles||{})))];
+ const q=v=>`"${String(Array.isArray(v)?v.join(" | "):v??"").replace(/"/g,'""')}"`;
+ const csv=[[...cols,...crit.map(c=>"nivel_"+c)].join(","),...L.map(e=>[...cols.map(c=>q(e[c])),...crit.map(c=>q((e.niveles||{})[c]||""))].join(","))].join("\n");
+ if(downloads){try{await downloads.save({filename:"qa_studio_evaluaciones.csv",data:"﻿"+csv});return}catch(e){}}
+ try{await navigator.clipboard.writeText(csv);toast("CSV copiado: pégalo en Google Sheets")}catch(e){toast("No se pudo exportar")}
+};
+
+function pintarSesgo(L){
+ const vista=$("#sesgo-vista").value;
+ const ok=L.filter(e=>typeof e.score==="number"&&typeof e.score_ia==="number"&&e.evaluador&&!String(e.evaluador).startsWith("Claude"));
+ if(!ok.length){$("#sesgo").innerHTML='<p class="empty">Sin evaluaciones revisadas por una persona en este periodo.</p>';$("#sesgo-senales").innerHTML="";return}
+ const evs=[...new Set(ok.map(e=>e.evaluador))].sort();
+ const kOf=e=>vista==="celula"?(e.celula||"—"):(e.asesor||"—");
+ let keys=[...new Set(ok.map(kOf))];
+ const celOrd=k=>{const c=vista==="celula"?k:celulaDe(k);return ({"Célula Norte":0,"Célula Sur":1,"Bot":2})[c]??3};
+ keys.sort((a,b)=>celOrd(a)-celOrd(b)||a.localeCompare(b));
+ const prom=a=>a.length?Math.round(10*a.reduce((s,e)=>s+(e.score-e.score_ia),0)/a.length)/10:null;
+ const bg=d=>d==null?"#fff":d>=5?"#FFE2B8":d<=-5?"#D9E4FF":"#EEF6F5";
+ const fmt=d=>d==null?"":(d>0?"+":"")+d;
+ const head=`<tr><th>Evaluador</th>${keys.map(k=>`<th style="text-align:center">${esc(k)}${vista==="asesor"?`<br><span class="mini muted" style="font-weight:400">${esc(celulaDe(k))}</span>`:""}</th>`).join("")}<th style="text-align:center">Promedio general</th></tr>`;
+ const rows=evs.map(ev=>{const mine=ok.filter(e=>e.evaluador===ev);const tot=prom(mine);
+  return `<tr><td><b style="color:var(--ind)">${esc(ev)}</b><br><span class="mini muted">${esc(supCelula(ev)||"")}</span></td>${keys.map(k=>{const a=mine.filter(e=>kOf(e)===k);if(!a.length)return '<td style="text-align:center;color:#C3D6D8">·</td>';const d=prom(a);const own=vista==="celula"?supCelula(ev)===k:supCelula(ev)===celulaDe(k);
+   return `<td style="text-align:center;background:${bg(d)};border:2px solid #fff;border-radius:8px${own?";outline:2px solid #B3123A":""}"><b style="font-size:16px;color:var(--ind)">${fmt(d)}</b> <span class="mini muted">(${a.length})</span>${own?'<br><span class="mini" style="color:#B3123A">su propia célula</span>':""}</td>`}).join("")}<td style="text-align:center;background:${bg(tot)};border:2px solid #fff"><b style="color:var(--ind)">${fmt(tot)}</b> <span class="mini muted">(${mine.length})</span></td></tr>`}).join("");
+ $("#sesgo").innerHTML=`<div style="overflow-x:auto"><table style="border-collapse:separate">${head}${rows}</table></div>`;
+ // señales: trato distinto dentro del mismo evaluador
+ const sen=[];
+ evs.forEach(ev=>{const mine=ok.filter(e=>e.evaluador===ev);const ks=[...new Set(mine.map(kOf))];
+  ks.forEach(k=>{const a=mine.filter(e=>kOf(e)===k),r=mine.filter(e=>kOf(e)!==k);if(a.length<2||r.length<2)return;const gap=Math.round(10*(prom(a)-prom(r)))/10;
+   if(gap>=5)sen.push({ev,k,gap,n:a.length,t:"amable"});else if(gap<=-5)sen.push({ev,k,gap,n:a.length,t:"estricto"})});});
+ // señal entre evaluadores: mismo grupo calificado por distintas personas
+ keys.forEach(k=>{const por=evs.map(ev=>({ev,a:ok.filter(e=>e.evaluador===ev&&kOf(e)===k)})).filter(x=>x.a.length>=2);
+  if(por.length>=2){por.sort((x,y)=>prom(y.a)-prom(x.a));const gap=Math.round(10*(prom(por[0].a)-prom(por[por.length-1].a)))/10;if(gap>=5)sen.push({k,gap,alto:por[0].ev,bajo:por[por.length-1].ev,t:"entre"})}});
+ sen.sort((a,b)=>Math.abs(b.gap)-Math.abs(a.gap));
+ $("#sesgo-senales").innerHTML=sen.length?`<b style="color:var(--ind)">Señales para revisar en la calibración</b>`+sen.slice(0,6).map(x=>x.t==="entre"?
+  `<div class="flag"><b>⚖</b><span>Con <b>${esc(x.k)}</b>, <b>${esc(x.alto)}</b> califica ${x.gap} pts más arriba frente a Claude que <b>${esc(x.bajo)}</b>. Revisar juntos un caso de ${esc(x.k)}.</span></div>`:
+  `<div class="flag" style="${x.t==="estricto"?"background:#E8EEFF;color:#1D3A8A":""}"><b>${x.t==="amable"?"⚑":"⚑"}</b><span><b>${esc(x.ev)}</b> es <b>${x.gap>0?"+":""}${x.gap} pts ${x.t==="amable"?"más amable":"más estricto"}</b> con <b>${esc(x.k)}</b> que con el resto de lo que califica (${x.n} evaluaciones).</span></div>`).join(""):
+  '<div class="box ok" style="margin-top:0"><b style="color:var(--ind)">Sin señales de trato distinto</b><span class="mini"> · ningún evaluador se separa 5 pts o más entre equipos o personas en este periodo.</span></div>';
+}
+$("#sesgo-vista").onchange=render;
+
+// ===================== VALIDACIÓN =====================
+function renderValTabla(res){
+ $("#v-tabla").innerHTML=`<table><tr><th>Caso</th><th>Score oro</th><th>Score IA</th><th>Diferencia</th><th>Criterios iguales</th><th>Error crítico</th><th></th></tr>${casosOro().map(c=>{const po=puntaje(c.tipo,c.oro,c.criticos).final;const r=res&&res[c.id];
+  let cells='<td class="muted">—</td><td class="muted">—</td><td class="muted">—</td><td class="muted">—</td>';
+  if(r&&r.error)cells=`<td colspan="4" class="muted">${esc(r.error)}</td>`;
+  else if(r&&r.corriendo)cells=`<td colspan="4"><span class="spin"></span>calificando…</td>`;
+  else if(r){const ok=r.critOk;cells=`<td><b style="color:${colorScore(r.score)}">${r.score}</b></td><td>${Math.abs(r.score-po)<=10?`<span class="pill ok">${r.score-po>0?"+":""}${r.score-po}</span>`:`<span class="pill er">${r.score-po>0?"+":""}${r.score-po}</span>`}</td><td>${r.iguales} de ${SC[c.tipo].criterios.length}${r.difs.length?`<br><span class="mini muted">${r.difs.map(esc).join("; ")}</span>`:""}</td><td>${ok?'<span class="pill ok">Coincide</span>':'<span class="pill er">No coincide</span>'}<br><span class="mini muted">oro: ${c.criticos.join(", ")||"ninguno"} · IA: ${r.crit.join(", ")||"ninguno"}</span></td>`}
+  return `<tr><td><b style="color:var(--ind)">${esc(c.titulo)}</b><br><span class="mini muted">${esc(c.asesor)} · ${c.tipo==="cobranza"?"Collections":"Customer Care"}${c.calId?' · <span class="pill v">de calibración</span>':""}</span></td><td><b>${po}</b></td>${cells}<td><button class="btn g mini" data-probar="${c.id}">Abrir</button></td></tr>`}).join("")}</table>`;
+ document.querySelectorAll("[data-probar]").forEach(b=>b.onclick=()=>{const c=casosOro().find(x=>x.id===b.dataset.probar);if(c&&c.calId){cargarCasoObj(c)}else cargarCaso(b.dataset.probar);location.hash="evaluar"});
+ $("#correr").textContent=`Correr set de validación (${casosOro().length} casos)`;
+}
+renderValTabla(null);
+function resumenVal(res){
+ const rs=Object.values(res).filter(r=>r&&!r.error&&!r.corriendo);if(!rs.length)return null;
+ const totC=rs.reduce((s,r)=>s+r.total,0),ig=rs.reduce((s,r)=>s+r.iguales,0);
+ const conCrit=casosOro().filter(c=>c.criticos.length&&res[c.id]&&!res[c.id].error);const det=conCrit.filter(c=>res[c.id].critOk).length;
+ const sinCrit=casosOro().filter(c=>!c.criticos.length&&res[c.id]&&!res[c.id].error);const fp=sinCrit.filter(c=>res[c.id].crit.length).length;
+ const dif=rs.reduce((s,r)=>s+Math.abs(r.score-r.oro),0)/rs.length;
+ return {casos:rs.length,concordancia:Math.round(100*ig/totC),criticos:conCrit.length?Math.round(100*det/conCrit.length):100,falsos:fp,dif:Math.round(dif*10)/10};
+}
+function pintarResumen(s){
+ const ok1=s.concordancia>=85,ok2=s.criticos===100,ok3=s.dif<=10;const lista=ok1&&ok2&&ok3;
+ const el=$("#v-resumen");el.classList.remove("hidden");
+ el.innerHTML=[[s.concordancia+"%","Concordancia por criterio",ok1],[s.criticos+"%","Errores críticos detectados",ok2],[s.dif+" pts","Diferencia promedio de score",ok3],[s.falsos,"Críticos falsos en casos limpios",s.falsos===0]]
+ .map(k=>`<div class="kpi"><div class="n" style="color:${k[2]?"#0F7A4B":"#B3123A"}">${k[0]}</div><div class="l">${k[1]}</div><div class="h">${k[2]?"Cumple el umbral":"Fuera del umbral"}</div></div>`).join("")+
+ `<div class="kpi" style="background:${lista?"#E7F6EE":"#FFF4DE"}"><div class="n" style="font-size:20px;color:${lista?"#0F7A4B":"#9A5B00"}">${lista?"Lista para operar":"Ajustar el prompt"}</div><div class="h">${lista?"Arranca con revisión humana del 10%":"Revisar los criterios que no coinciden y volver a correr"}</div></div>`;
+}
+$("#correr").onclick=async()=>{
+ const b=$("#correr");b.disabled=true;const res={};let i=0;
+ const LISTA=casosOro();for(const c of LISTA){i++;$("#v-estado").textContent=`Caso ${i} de ${LISTA.length}`;res[c.id]={corriendo:true};renderValTabla(res);
+  try{const an=anonimizar([c.trans,c.nota],"");const ia=await llamarClaude(c.tipo,{...c,trans:an.textos[0],nota:an.textos[1],celula:celulaDe(c.asesor)});
+   const crit=SC[c.tipo].criterios;const difs=crit.filter(k=>ia.niveles[k.id]!==c.oro[k.id]).map(k=>`${k.nombre}: oro ${NIVTXT[c.oro[k.id]]}, IA ${NIVTXT[ia.niveles[k.id]]}`);
+   const critOk=c.criticos.length?c.criticos.some(x=>ia.criticos.includes(x)):ia.criticos.length===0;
+   res[c.id]={score:puntaje(c.tipo,ia.niveles,ia.criticos).final,oro:puntaje(c.tipo,c.oro,c.criticos).final,iguales:crit.length-difs.length,total:crit.length,difs,crit:ia.criticos,critOk,niveles:ia.niveles};
+  }catch(e){res[c.id]={error:e.code==="rate_limited"?"Límite de solicitudes; intenta en un momento.":"No se pudo calificar."}}
+  renderValTabla(res);const s=resumenVal(res);if(s)pintarResumen(s);}
+ $("#v-estado").textContent="Listo.";b.disabled=false;
+ const s=resumenVal(res);
+ if(s&&db){try{await db.collection("validaciones").add({creado:new Date().toISOString(),...s,detalle:Object.fromEntries(Object.entries(res).map(([k,v])=>[k,v.error?{error:v.error}:{score:v.score,oro:v.oro,iguales:v.iguales,critOk:v.critOk,crit:v.crit}]))})}catch(e){}}
+};
+function renderHist(){
+ if(!validaciones.length)return;
+ $("#v-hist").innerHTML=`<table><tr><th>Fecha</th><th>Casos</th><th>Concordancia</th><th>Críticos detectados</th><th>Dif. promedio</th><th>Resultado</th></tr>${validaciones.map(v=>{const ok=v.concordancia>=85&&v.criticos===100&&v.dif<=10;return `<tr><td>${esc(new Date(v.creado).toLocaleString("es-MX"))}</td><td>${v.casos}</td><td>${v.concordancia}%</td><td>${v.criticos}%</td><td>${v.dif}</td><td>${ok?'<span class="pill ok">Lista</span>':'<span class="pill wa">Ajustar</span>'}</td></tr>`}).join("")}</table>`;
+}
+
+// ===================== SCORECARDS =====================
+$("#sc-list").innerHTML=Object.entries(SC).map(([k,s])=>`<div class="card"><h3 style="font-size:18px">${s.nombre}</h3><p class="muted" style="margin:4px 0 6px">5 bloques que suman 100 · Cumple 100%, Parcial 50%, No cumple 0%</p>
+ ${s.criterios.map(c=>`<div class="sci"><div class="pw">${c.peso}</div><div><b style="color:var(--ind)">${c.nombre}</b><p><span class="pill ok">Cumple</span> ${esc(c.cumple)}</p><p><span class="pill wa">Parcial</span> ${esc(c.parcial)}</p><p><span class="pill er">No cumple</span> ${esc(c.no)}</p></div></div>`).join("")}
+ <div class="box er"><b style="color:var(--ind)">Errores críticos · la evaluación vale 0</b>${s.criticos.map(c=>`<p class="mini" style="margin:4px 0"><b>${c.id}</b> ${esc(c.txt)}</p>`).join("")}</div></div>`).join("");
+function pintarPrompt(){$("#prompt-view").textContent=buildPrompt($("#p-tipo").value,{asesor:"{asesor}",canal:"{canal}",segmento:"{segmento}",fecha:"{fecha}",hora:"{hora}",trans:"{transcripción de la telefonía o del chat}",nota:"{nota registrada en el CRM}"})}
+$("#p-tipo").onchange=pintarPrompt;pintarPrompt();
+
+// ===================== CALIBRACIÓN =====================
+function todasCal(){return db?calibraciones:memCal}
+function calCerradas(){return todasCal().filter(c=>c.estado==="cerrada"&&c.consenso)}
+function casosOro(){return CASOS.concat(calCerradas().slice().reverse().map(c=>({id:"cal_"+c._id,calId:c._id,titulo:"Calibración "+(c.creado||"").slice(0,10)+" · "+c.caso.titulo,tipo:c.tipo,asesor:c.caso.asesor,canal:c.caso.canal,segmento:c.caso.segmento,fecha:c.caso.fecha,hora:c.caso.hora,trans:c.caso.trans,nota:c.caso.nota,oro:c.consenso.niveles,criticos:c.consenso.criticos||[]})))}
+function cargarCasoObj(c){bancoId=null;$("#tipo").value=c.tipo;$("#asesor").value=c.asesor;$("#canal").value=c.canal;$("#segmento").value=c.segmento;$("#fecha").value=c.fecha;$("#hora").value=c.hora;$("#trans").value=c.trans;$("#nota").value=c.nota;$("#ejemplo").value="";anonOk=true;pintarAnon();pintarCanal()}
+function acuerdosActivos(tipo){return calCerradas().flatMap(c=>(c.acuerdos||[]).map((a,i)=>({...a,_cal:c._id,_i:i}))).filter(a=>a.activo!==false&&(!tipo||a.tipo===tipo))}
+function acuerdosPrompt(tipo){const L=acuerdosActivos(tipo).slice(0,12);if(!L.length)return "";
+ return `\nACUERDOS DE CALIBRACIÓN · decisiones de supervisores y QA en sesiones de calibración; aplícalos cuando el caso se parezca\n${L.map(a=>`- ${a.nombre} → "${a.nivel}": ${a.porque}`).join("\n")}\n`}
+const PARTS=new Set(SUPERVISORES.map(x=>x.n));
+function pintarPart(){$("#cal-part").innerHTML=[...PARTS].map(n=>`<label class="chk" style="margin:0"><input type="checkbox" class="cal-p" value="${esc(n)}" checked> <span>${esc(n)}</span></label>`).join("")}
+pintarPart();
+$("#cal-add").onclick=()=>{const n=$("#cal-nuevo").value.trim();if(!n)return;PARTS.add(n);$("#cal-nuevo").value="";pintarPart()};
+let calActivaId=null, calDraft={niveles:{},criticos:[]};
+const calActiva=()=>todasCal().find(c=>c._id===calActivaId)||null;
+async function calGuardar(doc,cambios){
+ Object.assign(doc,cambios);
+ if(db){try{const {_id,...rest}=doc;await db.collection("calibraciones").doc(_id).set(rest)}catch(e){toast("No se pudo guardar la sesión")}}
+ else calRefrescar();
+}
+$("#cal-abrir").onclick=async()=>{
+ const tipo=$("#cal-tipo").value;const parts=[...document.querySelectorAll(".cal-p:checked")].map(x=>x.value);
+ if(parts.length<2){toast("Elige al menos dos participantes");return}
+ let base;
+ if($("#cal-fuente").value==="evaluar"){if($("#trans").value.trim().length<40){toast("En Evaluar no hay una conversación cargada");return}
+  base={titulo:"Conversación de Evaluar",asesor:$("#asesor").value,canal:$("#canal").value,segmento:$("#segmento").value,fecha:$("#fecha").value,hora:$("#hora").value,trans:$("#trans").value,nota:$("#nota").value}}
+ else{const B=(window.BANCO||[]).filter(x=>x.tipo===tipo);if(!B.length){toast("No se cargó el banco");return}const c=B[Math.floor(Math.random()*B.length)];
+  base={titulo:"Banco "+c.id.toUpperCase(),asesor:c.asesor,canal:c.canal,segmento:c.segmento,fecha:c.fecha,hora:c.hora,trans:c.trans,nota:c.nota}}
+ const an=anonimizar([base.trans,base.nota],"");
+ const doc={creado:new Date().toISOString(),area:"Customer Care / Collections",tipo,caso:{...base,trans:an.textos[0],nota:an.textos[1]},participantes:parts,votos:{},claude:null,estado:"abierta",abiertaPor:miId||null};
+ if(db){try{const ref=await db.collection("calibraciones").add(doc);calActivaId=ref.id}catch(e){toast("No se pudo abrir la sesión");return}}
+ else{doc._id="m"+Date.now();memCal.unshift(doc);calActivaId=doc._id}
+ calDraft={niveles:{},criticos:[]};calRefrescar();toast("Sesión abierta: cada participante califica a ciegas");
+ $("#cal-activa").scrollIntoView({behavior:"smooth"});
+};
+function scoreDe(tipo,v){return puntaje(tipo,v.niveles,v.criticos||[]).final}
+function moda(arr){const f={};arr.forEach(x=>f[x]=(f[x]||0)+1);const o=Object.entries(f).sort((a,b)=>b[1]-a[1]);return o.length?{v:o[0][0],n:o[0][1]}:{v:null,n:0}}
+function analisis(c){
+ const sc=SC[c.tipo];const hum=Object.entries(c.votos||{});
+ const filas=sc.criterios.map(k=>{const vals=hum.map(([n,v])=>v.niveles[k.id]);const m=moda(vals);return {k,vals,moda:m.v,acuerdo:hum.length?Math.round(100*m.n/hum.length):0,unanime:m.n===hum.length,ia:c.claude?c.claude.niveles[k.id]:null}});
+ const scores=hum.map(([n,v])=>scoreDe(c.tipo,v));const disp=scores.length?Math.max(...scores)-Math.min(...scores):0;
+ const critTodos=[...new Set(hum.flatMap(([n,v])=>v.criticos||[]))];
+ const critMay=critTodos.filter(id=>hum.filter(([n,v])=>(v.criticos||[]).includes(id)).length*2>=hum.length);
+ const iaIg=c.claude?filas.filter(f=>f.ia===f.moda).length:null;
+ return {filas,scores,disp:Math.round(disp*10)/10,critMay,iaIg,unanimes:filas.filter(f=>f.unanime).length};
+}
+function lv(n){return n?`<span class="lv ${n}">${NIVTXT[n]}</span>`:'<span class="muted">—</span>'}
+async function nombresDe(ids){ids=[...new Set(ids.filter(Boolean))];if(!usuario||!ids.length)return {};try{return await usuario.profiles(ids)}catch(e){return {}}}
+async function renderCalActiva(){
+ const el=$("#cal-activa");const c=calActiva();if(!c){el.classList.add("hidden");return}
+ el.classList.remove("hidden");const sc=SC[c.tipo];const votaron=Object.keys(c.votos||{});const pend=c.participantes.filter(p=>!votaron.includes(p));
+ const chips=c.participantes.map(p=>`<span class="who ${votaron.includes(p)?"ok":"pend"}">${votaron.includes(p)?"✓":"…"} ${esc(p)}</span>`).join("")+`<span class="who ${c.claude?"ia":"pend"}">${c.claude?"✓":"…"} Claude</span>`;
+ const head=`<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><h3 style="font-size:18px">${esc(c.caso.titulo)} · ${sc.nombre}</h3><p class="muted" style="margin:2px 0 8px">${esc(c.caso.asesor)} · ${esc(c.caso.canal)} · ${esc(c.caso.segmento)} · abierta ${new Date(c.creado).toLocaleString("es-MX")}</p></div><span class="pill ${c.estado==="cerrada"?"ok":c.estado==="revelada"?"wa":"v"}">${c.estado==="cerrada"?"Cerrada · caso de oro":c.estado==="revelada"?"Revelada · falta consenso":"Abierta · a ciegas"}</span></div><div>${chips}</div>`;
+ const conv=`<div><label>Conversación anonimizada</label><div class="cal-conv">${esc(c.caso.trans)}</div><label style="margin-top:10px">Nota del CRM</label><div class="cal-conv" style="max-height:120px">${esc(c.caso.nota||"(sin nota)")}</div></div>`;
+ let der="";
+ if(c.estado==="abierta"){
+  if(pend.length){
+   der=`<div><label>¿Quién califica ahora?</label><select id="cal-quien">${pend.map(p=>`<option>${esc(p)}</option>`).join("")}</select>
+   <p class="mini muted" style="margin:6px 0 4px">Tu calificación queda oculta hasta que QA revele. Se registra con tu usuario.</p>
+   ${sc.criterios.map(k=>`<div class="crit"><h4><span>${esc(k.nombre)} <span class="w">· ${k.peso}</span></span><span class="seg" data-k="${k.id}">${["cumple","parcial","no_cumple"].map(n=>`<button data-n="${n}" class="${calDraft.niveles[k.id]===n?"on "+({cumple:"c",parcial:"p",no_cumple:"n"})[n]:""}">${NIVTXT[n]}</button>`).join("")}</span></h4><p class="mini muted" style="margin:4px 0 0">Cumple: ${esc(k.cumple)}</p></div>`).join("")}
+   <div class="box er"><b style="color:var(--ind)">Errores críticos</b>${sc.criticos.map(k=>`<label class="chk"><input type="checkbox" class="cal-crit" value="${k.id}" ${calDraft.criticos.includes(k.id)?"checked":""}> <span><b>${k.id}</b> ${esc(k.txt)}</span></label>`).join("")}</div>
+   <div style="display:flex;gap:10px;margin-top:12px;align-items:center;flex-wrap:wrap"><button class="btn p" id="cal-votar">Enviar mi calificación a ciegas</button><span class="mini muted" id="cal-falta"></span></div></div>`;
+  } else der=`<div class="box v"><b style="color:var(--ind)">Todos calificaron.</b><p class="muted" style="margin:4px 0 0">Ya se puede revelar.</p></div>`;
+  der+=`<div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;border-top:1px solid var(--bd);padding-top:14px">
+   <button class="btn s" id="cal-ia" ${c.claude||!sample?"disabled":""}>${c.claude?"Claude ya calificó":"✨ Que Claude califique también"}</button>
+   <button class="btn p" id="cal-revelar" ${votaron.length<2?"disabled":""}>Revelar (${votaron.length} de ${c.participantes.length})</button>
+   <span class="mini muted" id="cal-ia-est"></span></div>`;
+ } else {
+  const A=analisis(c);const hum=Object.entries(c.votos||{});
+  const ok=A.disp<=10;
+  const kp=`<div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0"><div class="kpi"><div class="n" style="color:${ok?"#0F7A4B":"#B3123A"}">${A.disp} pts</div><div class="l">Diferencia máxima de score</div><div class="h">${ok?"Calibrados: ≤ 10 pts":"Hay que alinear: más de 10 pts"}</div></div><div class="kpi"><div class="n">${A.unanimes} de ${A.filas.length}</div><div class="l">Criterios en que todos coinciden</div></div><div class="kpi"><div class="n">${A.iaIg==null?"—":A.iaIg+" de "+A.filas.length}</div><div class="l">Claude igual a la mayoría</div></div><div class="kpi"><div class="n">${hum.length}</div><div class="l">Votos humanos</div></div></div>`;
+  const tabla=`<table><tr><th>Criterio</th>${hum.map(([n])=>`<th>${esc(n)}</th>`).join("")}<th>Claude</th><th>Acuerdo</th></tr>
+   ${A.filas.map(f=>`<tr class="${f.unanime?"":"dif"}"><td><b style="color:var(--ind)">${esc(f.k.nombre)}</b> <span class="mini muted">${f.k.peso}</span></td>${f.vals.map(x=>`<td>${lv(x)}</td>`).join("")}<td>${lv(f.ia)}</td><td>${f.unanime?'<span class="pill ok">100%</span>':`<span class="pill wa">${f.acuerdo}%</span>`}</td></tr>`).join("")}
+   <tr><td><b>Score</b></td>${A.scores.map(x=>`<td><b style="color:${colorScore(x)}">${x}</b></td>`).join("")}<td>${c.claude?`<b style="color:${colorScore(scoreDe(c.tipo,c.claude))}">${scoreDe(c.tipo,c.claude)}</b>`:"—"}</td><td></td></tr>
+   <tr><td><b>Críticos</b></td>${hum.map(([n,v])=>`<td class="mini">${(v.criticos||[]).join(", ")||"ninguno"}</td>`).join("")}<td class="mini">${c.claude?(c.claude.criticos.join(", ")||"ninguno"):"—"}</td><td></td></tr></table>`;
+  let cons="";
+  if(c.estado==="revelada"){
+   cons=`<div class="box v" style="margin-top:14px"><b style="color:var(--ind)">Consenso</b><p class="mini muted" style="margin:2px 0 8px">Se discute solo lo marcado en amarillo. Donde no hubo acuerdo, escribe el porqué: ese texto se vuelve un acuerdo que Claude aplica en adelante.</p>
+    ${A.filas.map(f=>`<div style="display:grid;grid-template-columns:200px 160px 1fr;gap:10px;align-items:start;margin:6px 0"><b style="color:var(--ind);padding-top:8px">${esc(f.k.nombre)}</b><select class="cal-cons" data-k="${f.k.id}">${["cumple","parcial","no_cumple"].map(n=>`<option value="${n}" ${f.moda===n?"selected":""}>${NIVTXT[n]}</option>`).join("")}</select>${f.unanime?'<span class="mini muted" style="padding-top:8px">Todos coincidieron</span>':`<input class="cal-why" data-k="${f.k.id}" placeholder="¿Por qué este nivel? Ej. si pide pago sin monto exacto es Parcial">`}</div>`).join("")}
+    <div style="margin-top:8px"><b class="mini" style="color:var(--ind)">Errores críticos de consenso</b>${sc.criticos.map(k=>`<label class="chk"><input type="checkbox" class="cal-ccrit" value="${k.id}" ${A.critMay.includes(k.id)?"checked":""}> <span><b>${k.id}</b> ${esc(k.txt)}</span></label>`).join("")}</div>
+    <button class="btn p" id="cal-cerrar" style="margin-top:8px">Cerrar y guardar como caso de oro</button></div>`;
+  } else if(c.consenso){
+   cons=`<div class="box ok" style="margin-top:14px"><b style="color:var(--ind)">Consenso: ${c.consenso.score} pts</b> · ${sc.criterios.map(k=>`${esc(k.nombre)} ${lv(c.consenso.niveles[k.id])}`).join(" · ")}${(c.acuerdos||[]).length?`<p class="mini" style="margin:8px 0 0"><b>Acuerdos para el prompt:</b> ${(c.acuerdos||[]).map(a=>`${esc(a.nombre)} → ${NIVTXT[a.nivel]}: ${esc(a.porque)}`).join(" · ")}</p>`:""}<p class="mini muted" style="margin:6px 0 0">Ya forma parte del set de oro de Validación.</p></div>`;
+  }
+  der=`<div>${kp}${tabla}${cons}</div>`;
+ }
+ const reg=Object.values(c.votos||{}).map(v=>v.uid).concat([c.abiertaPor,c.cerradaPor]);const ps=await nombresDe(reg);
+ const quien=Object.entries(c.votos||{}).map(([n,v])=>`${esc(n)}${v.uid&&ps[v.uid]&&ps[v.uid].name?` <span class="muted">(usuario: ${esc(ps[v.uid].name)})</span>`:""} · ${new Date(v.fecha).toLocaleString("es-MX")}`).join("<br>");
+ el.innerHTML=head+`<div class="grid2" style="margin-top:12px;grid-template-columns:minmax(0,4fr) minmax(0,6fr)">${conv}${der}</div>${quien?`<p class="note" style="margin-top:14px"><b>Registro:</b><br>${quien}</p>`:""}`;
+ // eventos
+ el.querySelectorAll(".seg[data-k] button").forEach(b=>b.onclick=()=>{calDraft.niveles[b.parentElement.dataset.k]=b.dataset.n;renderCalActiva()});
+ el.querySelectorAll(".cal-crit").forEach(x=>x.onchange=()=>{calDraft.criticos=[...el.querySelectorAll(".cal-crit:checked")].map(y=>y.value)});
+ const bv=$("#cal-votar");if(bv)bv.onclick=async()=>{const falt=sc.criterios.filter(k=>!calDraft.niveles[k.id]);if(falt.length){$("#cal-falta").textContent="Falta: "+falt.map(k=>k.nombre).join(", ");return}
+  const quien=$("#cal-quien").value;const votos={...(c.votos||{})};votos[quien]={niveles:{...calDraft.niveles},criticos:[...calDraft.criticos],fecha:new Date().toISOString(),uid:miId||null};
+  calDraft={niveles:{},criticos:[]};await calGuardar(c,{votos});toast(quien+": calificación guardada a ciegas");renderCalActiva()};
+ const bi=$("#cal-ia");if(bi&&!bi.disabled)bi.onclick=async()=>{bi.disabled=true;$("#cal-ia-est").innerHTML='<span class="spin"></span>Claude calificando…';
+  try{const ia=await llamarClaude(c.tipo,{...c.caso});await calGuardar(c,{claude:{niveles:ia.niveles,criticos:ia.criticos,fecha:new Date().toISOString()}});toast("Claude calificó a ciegas")}catch(e){$("#cal-ia-est").textContent=e&&e.code==="rate_limited"?"Límite de solicitudes; intenta en un momento.":"Claude no pudo calificar.";bi.disabled=false;return}
+  renderCalActiva()};
+ const br=$("#cal-revelar");if(br)br.onclick=async()=>{await calGuardar(c,{estado:"revelada",reveladaEn:new Date().toISOString()});renderCalActiva()};
+ const bc=$("#cal-cerrar");if(bc)bc.onclick=async()=>{const A=analisis(c);const niveles={};el.querySelectorAll(".cal-cons").forEach(x=>niveles[x.dataset.k]=x.value);
+  const acuerdos=[];let falta=[];
+  A.filas.filter(f=>!f.unanime).forEach(f=>{const w=el.querySelector(`.cal-why[data-k="${f.k.id}"]`);const t=(w&&w.value||"").trim();if(!t)falta.push(f.k.nombre);else acuerdos.push({tipo:c.tipo,criterio:f.k.id,nombre:f.k.nombre,nivel:niveles[f.k.id],porque:t,activo:true,fecha:new Date().toISOString()})});
+  if(falta.length){toast("Escribe el porqué de: "+falta.join(", "));return}
+  const criticos=[...el.querySelectorAll(".cal-ccrit:checked")].map(x=>x.value);
+  await calGuardar(c,{estado:"cerrada",consenso:{niveles,criticos,score:puntaje(c.tipo,niveles,criticos).final},acuerdos,cerradaEn:new Date().toISOString(),cerradaPor:miId||null,dispersion:A.disp,iaIguales:A.iaIg,unanimes:A.unanimes,desacuerdo:A.filas.filter(f=>!f.unanime).map(f=>f.k.id)});
+  toast("Caso de oro guardado: ya entra a Validación");renderCalActiva()};
+}
+function calRefrescar(){renderCalActiva();renderCalHist();renderValTabla(null);pintarPrompt()}
+async function renderCalHist(){
+ const L=todasCal();
+ if(!L.length){$("#cal-hist").innerHTML='<p class="muted">Aún no hay sesiones.</p>'}
+ else{const ps=await nombresDe(L.map(c=>c.abiertaPor));
+  $("#cal-hist").innerHTML=`<table><tr><th>Fecha</th><th>Scorecard</th><th>Conversación</th><th>Votos</th><th>Dif. máx.</th><th>Claude = mayoría</th><th>Abrió</th><th>Estado</th><th></th></tr>${L.map(c=>{const A=analisis(c);const n=Object.keys(c.votos||{}).length;
+   return `<tr><td>${esc(new Date(c.creado).toLocaleDateString("es-MX"))}</td><td>${SC[c.tipo].nombre}</td><td>${esc(c.caso.titulo)}</td><td>${n} de ${c.participantes.length}</td><td>${c.estado==="abierta"?"—":(A.disp<=10?`<span class="pill ok">${A.disp}</span>`:`<span class="pill er">${A.disp}</span>`)}</td><td>${c.estado==="abierta"||A.iaIg==null?"—":A.iaIg+" de "+A.filas.length}</td><td class="mini">${c.abiertaPor&&ps[c.abiertaPor]&&ps[c.abiertaPor].name?esc(ps[c.abiertaPor].name):"—"}</td><td>${c.estado==="cerrada"?'<span class="pill ok">Caso de oro</span>':c.estado==="revelada"?'<span class="pill wa">Revelada</span>':'<span class="pill v">Abierta</span>'}</td><td><button class="btn g mini" data-calabrir="${c._id}">Abrir</button></td></tr>`}).join("")}</table>`;
+  document.querySelectorAll("[data-calabrir]").forEach(b=>b.onclick=()=>{calActivaId=b.dataset.calabrir;calDraft={niveles:{},criticos:[]};renderCalActiva();$("#cal-activa").scrollIntoView({behavior:"smooth"})});}
+ const C=calCerradas();
+ if(C.length){const f={};C.forEach(c=>(c.desacuerdo||[]).forEach(k=>{const nm=(SC[c.tipo].criterios.find(x=>x.id===k)||{}).nombre||k;const key=SC[c.tipo].nombre+" · "+nm;f[key]=(f[key]||0)+1}));
+  const pares=Object.entries(f).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,v,v+" de "+C.length]);
+  $("#cal-desac").innerHTML=pares.length?barras(pares,C.length,"#9A5B00"):'<p class="muted">En las sesiones cerradas todos coincidieron en todo.</p>'}
+ else $("#cal-desac").innerHTML='<p class="muted">Aún no hay sesiones cerradas.</p>';
+ const A=calCerradas().flatMap(c=>(c.acuerdos||[]).map((a,i)=>({...a,_cal:c._id,_i:i})));
+ $("#cal-acu").innerHTML=A.length?A.map(a=>`<div class="acu" style="${a.activo===false?"opacity:.55":""}"><b style="color:var(--ind)">${SC[a.tipo].nombre} · ${esc(a.nombre)}</b> → ${lv(a.nivel)}<p style="margin:4px 0">${esc(a.porque)}</p><span class="mini muted">${new Date(a.fecha).toLocaleDateString("es-MX")}</span> <button class="btn g mini" style="padding:3px 10px;margin-left:8px" data-acu="${a._cal}|${a._i}">${a.activo===false?"Volver a usar":"Retirar del prompt"}</button></div>`).join(""):'<p class="muted">Aún no hay acuerdos.</p>';
+ document.querySelectorAll("[data-acu]").forEach(b=>b.onclick=async()=>{const [id,i]=b.dataset.acu.split("|");const c=todasCal().find(x=>x._id===id);if(!c)return;const acuerdos=(c.acuerdos||[]).map((a,j)=>j==+i?{...a,activo:a.activo===false}:a);await calGuardar(c,{acuerdos});toast("Prompt actualizado")});
+}
+
+</script>
+</body>
+</html>
