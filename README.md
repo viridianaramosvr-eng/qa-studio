@@ -6,8 +6,7 @@
 
 > **Aviso:** todos los datos, nombres, montos, productos y la empresa “DemoFin” son **ficticios**. Esta es una versión de portafolio de un caso de estudio; no contiene información de ninguna organización real.
 
-![Tablero](screenshots/04-tablero.png)
-
+![Tablero](04-tablero.png)
 ---
 
 ## El problema
@@ -38,9 +37,9 @@ Un flujo de calidad en el que la IA hace el trabajo repetitivo y las personas co
 
 | | |
 |---|---|
-| ![Evaluar](screenshots/01-evaluar.png) | ![Resultado](screenshots/02-resultado.png) |
-| ![Validación](screenshots/05-validacion.png) | ![Calibración](screenshots/06-calibracion.png) |
-| ![Sesgo por evaluador](screenshots/04b-sesgo.png) | ![Scorecards](screenshots/07-scorecards.png) |
+| ![Evaluar](01-evaluar.png) | ![Resultado](02-resultado.png) |
+| ![Validación](05-validacion.png) | ![Calibración](06-calibracion.png) |
+| ![Sesgo por evaluador](04b-sesgo.png) | ![Scorecards](07-scorecards.png) |
 
 ## Cómo verla
 
